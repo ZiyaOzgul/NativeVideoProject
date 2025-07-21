@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "ReactVideo",
+    "slug": "ReactVideo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "reactvideo",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.anonymous.ReactVideo"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "react-native-gesture-handler",
+      "react-native-reanimated",
+      "react-native-orientation-locker",
+      ["react-native-video", {}],
+      ["react-native-safe-area-context", {}],
+      ["react-native-screens", {}],
+      ["react-native-webview", {}],
+      ["react-native-edge-to-edge", {}]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "3315999a-1b7e-40d4-b411-1180fcab585d"
+      }
+    },
+    "owner": "lyzadev"
+  }
+}
