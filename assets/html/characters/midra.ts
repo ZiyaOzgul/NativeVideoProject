@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+export const midraHtmlFile = `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -290,7 +290,7 @@
   </head>
   <body>
     <div class="container">
-      <a href="index.html" class="back-button"> ← Back to Character List </a>
+      
 
       <div class="character-header">
         <img
@@ -364,17 +364,17 @@
       <div class="character-navigation">
         <h2 class="nav-title">Other Characters</h2>
         <div class="character-links">
-          <a href="melina.html" class="character-link">Melina</a>
-          <a href="margit.html" class="character-link">Margit</a>
-          <a href="godrick.html" class="character-link">Godrick</a>
-          <a href="ranni.html" class="character-link">Ranni</a>
-          <a href="radahn.html" class="character-link">Radahn</a>
-          <a href="malenia.html" class="character-link">Malenia</a>
-          <a href="godfrey.html" class="character-link">Godfrey</a>
-          <a href="marika.html" class="character-link">Queen Marika</a>
-          <a href="alexander.html" class="character-link">Alexander</a>
-          <a href="fia.html" class="character-link">Fia</a>
-          <a href="midra.html" class="character-link current">Midra</a>
+       <a href="#melina" class="character-link current"  onclick="navigateToCharacter('melina')">Melina</a>
+          <a href="#margit" class="character-link"  onclick="navigateToCharacter('margit')">Margit</a>
+          <a href="#godrick" class="character-link"  onclick="navigateToCharacter('godrick')">Godrick</a>
+          <a href="#ranni" class="character-link"  onclick="navigateToCharacter('ranni')">Ranni</a>
+          <a href="#radahn" class="character-link"  onclick="navigateToCharacter('radahn')">Radahn</a>
+          <a href="#malenia" class="character-link"  onclick="navigateToCharacter('malenia')">Malenia</a>
+          <a href="#godfrey" class="character-link"  onclick="navigateToCharacter('godfrey')">Godfrey</a>
+          <a href="#marika" class="character-link"  onclick="navigateToCharacter('marika')">Queen Marika</a>
+          <a href="#midra" class="character-link current" onclick="navigateToCharacter('midra')" >Midra</a>
+          <a href="#alexander" class="character-link"  onclick="navigateToCharacter('alexander')">Alexander</a>
+          <a href="#fia" class="character-link"  onclick="navigateToCharacter('fia')">Fia</a>
         </div>
       </div>
 
@@ -382,6 +382,18 @@
     </div>
 
     <script>
+   function navigateToCharacter(characterId) {
+        if (window.ReactNativeWebView) {
+          window.ReactNativeWebView.postMessage(
+            JSON.stringify({
+              type: "navigate",
+              character: characterId,
+            })
+          );
+        } else {
+          console.log("Navigating to character:", characterId);
+        }
+      }
       document.addEventListener("DOMContentLoaded", function () {
         const elements = document.querySelectorAll(
           ".character-header, .character-content, .character-navigation"
@@ -399,3 +411,4 @@
     </script>
   </body>
 </html>
+`;

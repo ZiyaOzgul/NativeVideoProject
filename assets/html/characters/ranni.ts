@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+export const ranniHtmlFile = `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -284,17 +284,17 @@
   </head>
   <body>
     <div class="container">
-      <a href="index.html" class="back-button"> ← Back to Character List </a>
+     
 
       <div class="character-header">
         <img
           class="character-image"
           src="https://static.wikia.nocookie.net/eldenring/images/4/43/ER_Godrick_the_Grafted.jpg/revision/latest/scale-to-width-down/1000?cb=20220417190541"
-          alt="Malenia"
+          alt="Ranni"
         />
-        <h1 class="character-name glow-effect">Queen Marika</h1>
-        <p class="character-title">The Eternal</p>
-        <div class="character-type">Goddess</div>
+        <h1 class="character-name glow-effect">Ranni</h1>
+        <p class="character-title">The Witch</p>
+        <div class="character-type">Witch</div>
       </div>
 
       <div class="ornament">⚔️ ⚡ ⚔️</div>
@@ -302,39 +302,39 @@
       <div class="character-content">
         <h2 class="section-title">Story & Lore</h2>
         <div class="description">
-          Queen Marika the Eternal is the reigning goddess of the Lands Between
-          and vessel of the Elden Ring. Originally a Numen from a distant land,
-          she ascended to godhood and established the Golden Order that governs
-          the realm. Marika is both the mother of several demigods and the
-          architect of their tragic fates. In her final act of rebellion against
-          the Greater Will, she shattered the Elden Ring, triggering the events
-          that would lead to the Shattering war. She now exists imprisoned
-          within the Erdtree, crucified upon a rune arc, sharing her body with
-          her male alter-ego Radagon.
+          Ranni the Witch is one of the most complex and influential characters
+          in the Lands Between. Once an Empyrean destined to succeed Queen
+          Marika, she orchestrated her own death to escape the control of the
+          Greater Will and the Two Fingers. Now existing as a spirit inhabiting
+          a doll's body, Ranni seeks to usher in an Age of Stars and free the
+          world from the influence of outer gods. She is served by loyal
+          retainers including Blaidd the Half-Wolf and Iji the Giant. Her
+          questline involves ancient sorceries, hidden cities, and a cosmic
+          battle against fate itself.
         </div>
 
         <div class="quote">
-          "Hear me, Demigods. My children beloved. Make of thyselves that which
-          ye desire. Be it a Lord. Be it a God."
+          "I shall not be controlled by that thing. The Two Fingers and I have
+          been cursed together, for far too long"
         </div>
 
         <h2 class="section-title">Character Details</h2>
         <div class="stats-grid">
           <div class="stat-item">
-            <div class="stat-label">Origin</div>
-            <div class="stat-value">Numen</div>
+            <div class="stat-label">Former Status</div>
+            <div class="stat-value">Empyrean</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Vessel</div>
-            <div class="stat-value">Elden Ring</div>
+            <div class="stat-label">Current Form</div>
+            <div class="stat-value">Spirit in Doll</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Order</div>
-            <div class="stat-value">Golden Order</div>
+            <div class="stat-label">Goal</div>
+            <div class="stat-value">Age of Stars</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Other Half</div>
-            <div class="stat-value">Radagon</div>
+            <div class="stat-label">Retainers</div>
+            <div class="stat-value">Blaidd, Iji, Seluvis</div>
           </div>
         </div>
       </div>
@@ -342,17 +342,17 @@
       <div class="character-navigation">
         <h2 class="nav-title">Other Characters</h2>
         <div class="character-links">
-          <a href="melina.html" class="character-link current">Melina</a>
-          <a href="margit.html" class="character-link">Margit</a>
-          <a href="godrick.html" class="character-link">Godrick</a>
-          <a href="ranni.html" class="character-link">Ranni</a>
-          <a href="radahn.html" class="character-link">Radahn</a>
-          <a href="malenia.html" class="character-link">Malenia</a>
-          <a href="godfrey.html" class="character-link">Godfrey</a>
-          <a href="marika.html" class="character-link">Queen Marika</a>
-          <a href="midra.html" class="character-link current">Midra</a>
-          <a href="alexander.html" class="character-link">Alexander</a>
-          <a href="fia.html" class="character-link">Fia</a>
+        <a href="#melina" class="character-link current"  onclick="navigateToCharacter('melina')">Melina</a>
+          <a href="#margit" class="character-link"  onclick="navigateToCharacter('margit')">Margit</a>
+          <a href="#godrick" class="character-link"  onclick="navigateToCharacter('godrick')">Godrick</a>
+          <a href="#ranni" class="character-link"  onclick="navigateToCharacter('ranni')">Ranni</a>
+          <a href="#radahn" class="character-link"  onclick="navigateToCharacter('radahn')">Radahn</a>
+          <a href="#malenia" class="character-link"  onclick="navigateToCharacter('malenia')">Malenia</a>
+          <a href="#godfrey" class="character-link"  onclick="navigateToCharacter('godfrey')">Godfrey</a>
+          <a href="#marika" class="character-link"  onclick="navigateToCharacter('marika')">Queen Marika</a>
+          <a href="#midra" class="character-link current" onclick="navigateToCharacter('midra')" >Midra</a>
+          <a href="#alexander" class="character-link"  onclick="navigateToCharacter('alexander')">Alexander</a>
+          <a href="#fia" class="character-link"  onclick="navigateToCharacter('fia')">Fia</a>
         </div>
       </div>
 
@@ -360,6 +360,18 @@
     </div>
 
     <script>
+    function navigateToCharacter(characterId) {
+        if (window.ReactNativeWebView) {
+          window.ReactNativeWebView.postMessage(
+            JSON.stringify({
+              type: "navigate",
+              character: characterId,
+            })
+          );
+        } else {
+          console.log("Navigating to character:", characterId);
+        }
+      }
       document.addEventListener("DOMContentLoaded", function () {
         const elements = document.querySelectorAll(
           ".character-header, .character-content, .character-navigation"
@@ -377,3 +389,4 @@
     </script>
   </body>
 </html>
+`;

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+export const alexanderHtmlFile = `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -284,17 +284,17 @@
   </head>
   <body>
     <div class="container">
-      <a href="index.html" class="back-button"> ← Back to Character List </a>
+     
 
       <div class="character-header">
         <img
           class="character-image"
           src="https://static.wikia.nocookie.net/eldenring/images/4/43/ER_Godrick_the_Grafted.jpg/revision/latest/scale-to-width-down/1000?cb=20220417190541"
-          alt="Godrick"
+          alt="Malenia"
         />
-        <h1 class="character-name glow-effect">Godrick</h1>
-        <p class="character-title">The Grafted</p>
-        <div class="character-type">Demigod</div>
+        <h1 class="character-name glow-effect">Alexander</h1>
+        <p class="character-title">Iron Fist</p>
+        <div class="character-type">Great Jar Warrior</div>
       </div>
 
       <div class="ornament">⚔️ ⚡ ⚔️</div>
@@ -302,36 +302,39 @@
       <div class="character-content">
         <h2 class="section-title">Story & Lore</h2>
         <div class="description">
-          Godrick the Grafted is one of the demigods and a shardbearer who rules
-          over Stormveil Castle. Driven by his insecurities and desire for
-          power, Godrick has resorted to grafting the limbs and body parts of
-          defeated warriors onto his own form. This grotesque practice has
-          transformed him into a monstrous being with multiple arms and
-          appendages. Despite being considered the weakest of Marika's
-          offspring, his grafting has granted him considerable strength. He
-          commands the forces of Stormveil and desperately clings to his Great
-          Rune, fearing the return of more powerful relatives.
+          Iron Fist Alexander is a massive warrior jar who dreams of becoming
+          the greatest warrior by absorbing the remains of powerful fighters.
+          Unlike other Living Jars, Alexander possesses remarkable intelligence,
+          courage, and an unquenchable thirst for battle. He travels the Lands
+          Between seeking worthy opponents and great conflicts, believing that
+          by consuming the essence of fallen warriors, he can incorporate their
+          strength and skill into himself. His jovial personality and warrior's
+          spirit make him one of the most beloved characters encountered during
+          the journey, always ready for a challenge and eager to test his
+          mettle.
         </div>
 
-        <div class="quote">"I am the lord of all that is golden!"</div>
+        <div class="quote">
+          "I want to be a great warrior. It's all I want."
+        </div>
 
         <h2 class="section-title">Character Details</h2>
         <div class="stats-grid">
           <div class="stat-item">
-            <div class="stat-label">Great Rune</div>
-            <div class="stat-value">Godrick's Great Rune</div>
+            <div class="stat-label">Type</div>
+            <div class="stat-value">Living Jar</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Domain</div>
-            <div class="stat-value">Stormveil Castle</div>
+            <div class="stat-label">Goal</div>
+            <div class="stat-value">Greatest Warrior</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Power Source</div>
-            <div class="stat-value">Grafting</div>
+            <div class="stat-label">Method</div>
+            <div class="stat-value">Absorbing Warriors</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Lineage</div>
-            <div class="stat-value">Golden Lineage</div>
+            <div class="stat-label">Personality</div>
+            <div class="stat-value">Jolly Warrior</div>
           </div>
         </div>
       </div>
@@ -339,18 +342,17 @@
       <div class="character-navigation">
         <h2 class="nav-title">Other Characters</h2>
         <div class="character-links">
-          <a href="melina.html" class="character-link current">Melina</a>
-          <a href="margit.html" class="character-link">Margit</a>
-          <a href="godrick.html" class="character-link">Godrick</a>
-          <a href="ranni.html" class="character-link">Ranni</a>
-          <a href="radahn.html" class="character-link">Radahn</a>
-          <a href="malenia.html" class="character-link">Malenia</a>
-
-          <a href="godfrey.html" class="character-link">Godfrey</a>
-          <a href="marika.html" class="character-link">Queen Marika</a>
-          <a href="midra.html" class="character-link current">Midra</a>
-          <a href="alexander.html" class="character-link">Alexander</a>
-          <a href="fia.html" class="character-link">Fia</a>
+          <a href="#melina" class="character-link current"  onclick="navigateToCharacter('melina')">Melina</a>
+          <a href="#margit" class="character-link"  onclick="navigateToCharacter('margit')">Margit</a>
+          <a href="#godrick" class="character-link"  onclick="navigateToCharacter('godrick')">Godrick</a>
+          <a href="#ranni" class="character-link"  onclick="navigateToCharacter('ranni')">Ranni</a>
+          <a href="#radahn" class="character-link"  onclick="navigateToCharacter('radahn')">Radahn</a>
+          <a href="#malenia" class="character-link"  onclick="navigateToCharacter('malenia')">Malenia</a>
+          <a href="#godfrey" class="character-link"  onclick="navigateToCharacter('godfrey')">Godfrey</a>
+          <a href="#marika" class="character-link"  onclick="navigateToCharacter('marika')">Queen Marika</a>
+          <a href="#midra" class="character-link current" onclick="navigateToCharacter('midra')" >Midra</a>
+          <a href="#alexander" class="character-link"  onclick="navigateToCharacter('alexander')">Alexander</a>
+          <a href="#fia" class="character-link"  onclick="navigateToCharacter('fia')">Fia</a>
         </div>
       </div>
 
@@ -358,6 +360,18 @@
     </div>
 
     <script>
+        function navigateToCharacter(characterId) {
+        if (window.ReactNativeWebView) {
+          window.ReactNativeWebView.postMessage(
+            JSON.stringify({
+              type: "navigate",
+              character: characterId,
+            })
+          );
+        } else {
+          console.log("Navigating to character:", characterId);
+        }
+      }
       document.addEventListener("DOMContentLoaded", function () {
         const elements = document.querySelectorAll(
           ".character-header, .character-content, .character-navigation"
@@ -375,3 +389,4 @@
     </script>
   </body>
 </html>
+`;

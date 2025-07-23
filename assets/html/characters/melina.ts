@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+export const melinaHtmlFile = `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -284,17 +284,17 @@
   </head>
   <body>
     <div class="container">
-      <a href="index.html" class="back-button"> ← Back to Character List </a>
+     
 
       <div class="character-header">
         <img
           class="character-image"
-          src="https://static.wikia.nocookie.net/eldenring/images/4/43/ER_Godrick_the_Grafted.jpg/revision/latest/scale-to-width-down/1000?cb=20220417190541"
-          alt="Radahn"
+          src="https://eldenring.wiki.fextralife.com/file/Elden-Ring/er_melina_intro_2.png"
+          alt="Melina"
         />
-        <h1 class="character-name glow-effect">Radahn</h1>
-        <p class="character-title">The Starscourge</p>
-        <div class="character-type">Demigod</div>
+        <h1 class="character-name glow-effect">Melina</h1>
+        <p class="character-title">The Kindling Maiden</p>
+        <div class="character-type">Guide</div>
       </div>
 
       <div class="ornament">⚔️ ⚡ ⚔️</div>
@@ -302,40 +302,39 @@
       <div class="character-content">
         <h2 class="section-title">Story & Lore</h2>
         <div class="description">
-          General Radahn, known as the Starscourge, was once the mightiest
-          demigod warrior in the Lands Between. He mastered both gravitational
-          magic and traditional combat, using his powers to hold back the very
-          stars themselves. His legendary battle against Malenia ended in mutual
-          destruction - she bloomed the scarlet rot, and he was driven mad by
-          its curse. Despite his madness, Radahn retained his compassion,
-          learning gravity magic not for conquest but to continue riding his
-          beloved horse Leonard, whose legs could no longer support his master's
-          massive frame. He now wanders Caelid as a mindless beast, though his
-          legend as the conqueror of stars remains.
+          Melina is an enigmatic figure who appears before the Tarnished at the
+          beginning of their journey. She serves as a guide and companion,
+          offering to act as their maiden in exchange for being taken to the
+          Erdtree. Melina possesses the ability to turn runes into strength and
+          can summon Torrent, the spectral steed. Her true nature and origins
+          remain shrouded in mystery, though she claims to have been burned and
+          bodyless. She speaks of a purpose given to her by her mother at the
+          foot of the Erdtree, and her destiny seems intertwined with fire and
+          sacrifice.
         </div>
 
         <div class="quote">
-          "The stars once lived and died at his whim, and so too did the fate of
-          many a heroes."
+          "I can play the role of maiden, turning rune fragments into strength
+          to aid you in your travels."
         </div>
 
         <h2 class="section-title">Character Details</h2>
         <div class="stats-grid">
           <div class="stat-item">
-            <div class="stat-label">Great Rune</div>
-            <div class="stat-value">Radahn's Great Rune</div>
+            <div class="stat-label">Role</div>
+            <div class="stat-value">Maiden Guide</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Magic School</div>
-            <div class="stat-value">Gravitational Magic</div>
+            <div class="stat-label">Origin</div>
+            <div class="stat-value">Unknown</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Mount</div>
-            <div class="stat-value">Leonard</div>
+            <div class="stat-label">Abilities</div>
+            <div class="stat-value">Rune Conversion</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Domain</div>
-            <div class="stat-value">Caelid</div>
+            <div class="stat-label">Mount Provider</div>
+            <div class="stat-value">Torrent</div>
           </div>
         </div>
       </div>
@@ -343,18 +342,17 @@
       <div class="character-navigation">
         <h2 class="nav-title">Other Characters</h2>
         <div class="character-links">
-          <a href="melina.html" class="character-link current">Melina</a>
-          <a href="margit.html" class="character-link">Margit</a>
-          <a href="godrick.html" class="character-link">Godrick</a>
-          <a href="ranni.html" class="character-link">Ranni</a>
-          <a href="radahn.html" class="character-link">Radahn</a>
-          <a href="malenia.html" class="character-link">Malenia</a>
-          <a href="midra.html" class="character-link current">Midra</a>
-          <a href="godfrey.html" class="character-link">Godfrey</a>
-          <a href="marika.html" class="character-link">Queen Marika</a>
-
-          <a href="alexander.html" class="character-link">Alexander</a>
-          <a href="fia.html" class="character-link">Fia</a>
+          <a href="#melina" class="character-link current"  onclick="navigateToCharacter('melina')">Melina</a>
+          <a href="#margit" class="character-link"  onclick="navigateToCharacter('margit')">Margit</a>
+          <a href="#godrick" class="character-link"  onclick="navigateToCharacter('godrick')">Godrick</a>
+          <a href="#ranni" class="character-link"  onclick="navigateToCharacter('ranni')">Ranni</a>
+          <a href="#radahn" class="character-link"  onclick="navigateToCharacter('radahn')">Radahn</a>
+          <a href="#malenia" class="character-link"  onclick="navigateToCharacter('malenia')">Malenia</a>
+          <a href="#godfrey" class="character-link"  onclick="navigateToCharacter('godfrey')">Godfrey</a>
+          <a href="#marika" class="character-link"  onclick="navigateToCharacter('marika')">Queen Marika</a>
+          <a href="#midra" class="character-link current" onclick="navigateToCharacter('midra')" >Midra</a>
+          <a href="#alexander" class="character-link"  onclick="navigateToCharacter('alexander')">Alexander</a>
+          <a href="#fia" class="character-link"  onclick="navigateToCharacter('fia')">Fia</a>
         </div>
       </div>
 
@@ -362,6 +360,18 @@
     </div>
 
     <script>
+    function navigateToCharacter(characterId) {
+        if (window.ReactNativeWebView) {
+          window.ReactNativeWebView.postMessage(
+            JSON.stringify({
+              type: "navigate",
+              character: characterId,
+            })
+          );
+        } else {
+          console.log("Navigating to character:", characterId);
+        }
+      }
       document.addEventListener("DOMContentLoaded", function () {
         const elements = document.querySelectorAll(
           ".character-header, .character-content, .character-navigation"
@@ -379,3 +389,4 @@
     </script>
   </body>
 </html>
+`;

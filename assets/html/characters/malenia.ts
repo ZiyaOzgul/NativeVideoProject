@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+export const maleniaHtmlFile = `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -284,7 +284,7 @@
   </head>
   <body>
     <div class="container">
-      <a href="index.html" class="back-button"> ← Back to Character List </a>
+     
 
       <div class="character-header">
         <img
@@ -292,9 +292,9 @@
           src="https://static.wikia.nocookie.net/eldenring/images/4/43/ER_Godrick_the_Grafted.jpg/revision/latest/scale-to-width-down/1000?cb=20220417190541"
           alt="Malenia"
         />
-        <h1 class="character-name glow-effect">Fia</h1>
-        <p class="character-title">Deathbed Companion</p>
-        <div class="character-type">Companion</div>
+        <h1 class="character-name glow-effect">Malenia</h1>
+        <p class="character-title">Blade of Miquella</p>
+        <div class="character-type">Demigod</div>
       </div>
 
       <div class="ornament">⚔️ ⚡ ⚔️</div>
@@ -302,39 +302,38 @@
       <div class="character-content">
         <h2 class="section-title">Story & Lore</h2>
         <div class="description">
-          Fia, the Deathbed Companion, offers solace to heroes and champions
-          through her embrace, though this comfort comes at a hidden cost. She
-          belongs to an ancient tradition of companions who provide emotional
-          and spiritual support to warriors, but her true purpose is far more
-          complex. Fia seeks to restore Those Who Live in Death to their
-          rightful place in the world, viewing the Golden Order's persecution of
-          the undead as a grave injustice. Her questline reveals her connection
-          to Godwyn the Golden and her desire to birth a new age where death is
-          not feared but embraced as part of the natural order.
+          Malenia, Blade of Miquella, is perhaps the most feared warrior in all
+          the Lands Between. Born with the curse of scarlet rot, she has never
+          known defeat despite her affliction slowly consuming her body. Her
+          prosthetic limbs, crafted by the skilled artisans of the Haligtree,
+          allow her to fight with deadly grace and precision. Utterly devoted to
+          her twin brother Miquella, she has waited centuries in the Haligtree
+          for his return from his cocoon. Her legendary duel with Radahn ended
+          in stalemate when she unleashed the scarlet rot in its full fury,
+          blooming into the Goddess of Rot herself.
         </div>
 
         <div class="quote">
-          "I wish to be held, but it must be by one who is champions strong. By
-          a champion."
+          "I am Malenia. Blade of Miquella. And I have never known defeat."
         </div>
 
         <h2 class="section-title">Character Details</h2>
         <div class="stats-grid">
           <div class="stat-item">
-            <div class="stat-label">Tradition</div>
-            <div class="stat-value">Deathbed Companion</div>
+            <div class="stat-label">Curse</div>
+            <div class="stat-value">Scarlet Rot</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Goal</div>
-            <div class="stat-value">Age of Duskborn</div>
+            <div class="stat-label">Weapon</div>
+            <div class="stat-value">Hand of Malenia</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Connection</div>
-            <div class="stat-value">Godwyn the Golden</div>
+            <div class="stat-label">Devotion</div>
+            <div class="stat-value">Miquella</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Power</div>
-            <div class="stat-value">Life-draining Embrace</div>
+            <div class="stat-label">Form</div>
+            <div class="stat-value">Goddess of Rot</div>
           </div>
         </div>
       </div>
@@ -342,18 +341,17 @@
       <div class="character-navigation">
         <h2 class="nav-title">Other Characters</h2>
         <div class="character-links">
-          <a href="melina.html" class="character-link current">Melina</a>
-          <a href="margit.html" class="character-link">Margit</a>
-          <a href="godrick.html" class="character-link">Godrick</a>
-          <a href="ranni.html" class="character-link">Ranni</a>
-          <a href="radahn.html" class="character-link">Radahn</a>
-          <a href="malenia.html" class="character-link">Malenia</a>
-          <a href="godfrey.html" class="character-link">Godfrey</a>
-          <a href="marika.html" class="character-link">Queen Marika</a>
-          <a href="alexander.html" class="character-link">Alexander</a>
-          <a href="fia.html" class="character-link">Fia</a
-          ><a href="fia.html" class="character-link">Fia</a
-          ><a href="midra.html" class="character-link current">Midra</a>
+         <a href="#melina" class="character-link current"  onclick="navigateToCharacter('melina')">Melina</a>
+          <a href="#margit" class="character-link"  onclick="navigateToCharacter('margit')">Margit</a>
+          <a href="#godrick" class="character-link"  onclick="navigateToCharacter('godrick')">Godrick</a>
+          <a href="#ranni" class="character-link"  onclick="navigateToCharacter('ranni')">Ranni</a>
+          <a href="#radahn" class="character-link"  onclick="navigateToCharacter('radahn')">Radahn</a>
+          <a href="#malenia" class="character-link"  onclick="navigateToCharacter('malenia')">Malenia</a>
+          <a href="#godfrey" class="character-link"  onclick="navigateToCharacter('godfrey')">Godfrey</a>
+          <a href="#marika" class="character-link"  onclick="navigateToCharacter('marika')">Queen Marika</a>
+          <a href="#midra" class="character-link current" onclick="navigateToCharacter('midra')" >Midra</a>
+          <a href="#alexander" class="character-link"  onclick="navigateToCharacter('alexander')">Alexander</a>
+          <a href="#fia" class="character-link"  onclick="navigateToCharacter('fia')">Fia</a>
         </div>
       </div>
 
@@ -361,6 +359,18 @@
     </div>
 
     <script>
+  function navigateToCharacter(characterId) {
+        if (window.ReactNativeWebView) {
+          window.ReactNativeWebView.postMessage(
+            JSON.stringify({
+              type: "navigate",
+              character: characterId,
+            })
+          );
+        } else {
+          console.log("Navigating to character:", characterId);
+        }
+      }
       document.addEventListener("DOMContentLoaded", function () {
         const elements = document.querySelectorAll(
           ".character-header, .character-content, .character-navigation"
@@ -378,3 +388,4 @@
     </script>
   </body>
 </html>
+`;

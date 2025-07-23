@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+export const godrickHtmlFile = `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -284,17 +284,17 @@
   </head>
   <body>
     <div class="container">
-      <a href="index.html" class="back-button"> ← Back to Character List </a>
+     
 
       <div class="character-header">
         <img
           class="character-image"
           src="https://static.wikia.nocookie.net/eldenring/images/4/43/ER_Godrick_the_Grafted.jpg/revision/latest/scale-to-width-down/1000?cb=20220417190541"
-          alt="Ranni"
+          alt="Godrick"
         />
-        <h1 class="character-name glow-effect">Ranni</h1>
-        <p class="character-title">The Witch</p>
-        <div class="character-type">Witch</div>
+        <h1 class="character-name glow-effect">Godrick</h1>
+        <p class="character-title">The Grafted</p>
+        <div class="character-type">Demigod</div>
       </div>
 
       <div class="ornament">⚔️ ⚡ ⚔️</div>
@@ -302,39 +302,36 @@
       <div class="character-content">
         <h2 class="section-title">Story & Lore</h2>
         <div class="description">
-          Ranni the Witch is one of the most complex and influential characters
-          in the Lands Between. Once an Empyrean destined to succeed Queen
-          Marika, she orchestrated her own death to escape the control of the
-          Greater Will and the Two Fingers. Now existing as a spirit inhabiting
-          a doll's body, Ranni seeks to usher in an Age of Stars and free the
-          world from the influence of outer gods. She is served by loyal
-          retainers including Blaidd the Half-Wolf and Iji the Giant. Her
-          questline involves ancient sorceries, hidden cities, and a cosmic
-          battle against fate itself.
+          Godrick the Grafted is one of the demigods and a shardbearer who rules
+          over Stormveil Castle. Driven by his insecurities and desire for
+          power, Godrick has resorted to grafting the limbs and body parts of
+          defeated warriors onto his own form. This grotesque practice has
+          transformed him into a monstrous being with multiple arms and
+          appendages. Despite being considered the weakest of Marika's
+          offspring, his grafting has granted him considerable strength. He
+          commands the forces of Stormveil and desperately clings to his Great
+          Rune, fearing the return of more powerful relatives.
         </div>
 
-        <div class="quote">
-          "I shall not be controlled by that thing. The Two Fingers and I have
-          been cursed together, for far too long"
-        </div>
+        <div class="quote">"I am the lord of all that is golden!"</div>
 
         <h2 class="section-title">Character Details</h2>
         <div class="stats-grid">
           <div class="stat-item">
-            <div class="stat-label">Former Status</div>
-            <div class="stat-value">Empyrean</div>
+            <div class="stat-label">Great Rune</div>
+            <div class="stat-value">Godrick's Great Rune</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Current Form</div>
-            <div class="stat-value">Spirit in Doll</div>
+            <div class="stat-label">Domain</div>
+            <div class="stat-value">Stormveil Castle</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Goal</div>
-            <div class="stat-value">Age of Stars</div>
+            <div class="stat-label">Power Source</div>
+            <div class="stat-value">Grafting</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Retainers</div>
-            <div class="stat-value">Blaidd, Iji, Seluvis</div>
+            <div class="stat-label">Lineage</div>
+            <div class="stat-value">Golden Lineage</div>
           </div>
         </div>
       </div>
@@ -342,18 +339,17 @@
       <div class="character-navigation">
         <h2 class="nav-title">Other Characters</h2>
         <div class="character-links">
-          <a href="melina.html" class="character-link current">Melina</a>
-          <a href="margit.html" class="character-link">Margit</a>
-          <a href="godrick.html" class="character-link">Godrick</a>
-          <a href="ranni.html" class="character-link">Ranni</a>
-          <a href="radahn.html" class="character-link">Radahn</a>
-          <a href="malenia.html" class="character-link">Malenia</a>
-
-          <a href="godfrey.html" class="character-link">Godfrey</a>
-          <a href="marika.html" class="character-link">Queen Marika</a>
-          <a href="midra.html" class="character-link current">Midra</a>
-          <a href="alexander.html" class="character-link">Alexander</a>
-          <a href="fia.html" class="character-link">Fia</a>
+        <a href="#melina" class="character-link current"  onclick="navigateToCharacter('melina')">Melina</a>
+          <a href="#margit" class="character-link"  onclick="navigateToCharacter('margit')">Margit</a>
+          <a href="#godrick" class="character-link"  onclick="navigateToCharacter('godrick')">Godrick</a>
+          <a href="#ranni" class="character-link"  onclick="navigateToCharacter('ranni')">Ranni</a>
+          <a href="#radahn" class="character-link"  onclick="navigateToCharacter('radahn')">Radahn</a>
+          <a href="#malenia" class="character-link"  onclick="navigateToCharacter('malenia')">Malenia</a>
+          <a href="#godfrey" class="character-link"  onclick="navigateToCharacter('godfrey')">Godfrey</a>
+          <a href="#marika" class="character-link"  onclick="navigateToCharacter('marika')">Queen Marika</a>
+          <a href="#midra" class="character-link current" onclick="navigateToCharacter('midra')" >Midra</a>
+          <a href="#alexander" class="character-link"  onclick="navigateToCharacter('alexander')">Alexander</a>
+          <a href="#fia" class="character-link"  onclick="navigateToCharacter('fia')">Fia</a>
         </div>
       </div>
 
@@ -361,6 +357,18 @@
     </div>
 
     <script>
+   function navigateToCharacter(characterId) {
+        if (window.ReactNativeWebView) {
+          window.ReactNativeWebView.postMessage(
+            JSON.stringify({
+              type: "navigate",
+              character: characterId,
+            })
+          );
+        } else {
+          console.log("Navigating to character:", characterId);
+        }
+      }
       document.addEventListener("DOMContentLoaded", function () {
         const elements = document.querySelectorAll(
           ".character-header, .character-content, .character-navigation"
@@ -378,3 +386,4 @@
     </script>
   </body>
 </html>
+`;

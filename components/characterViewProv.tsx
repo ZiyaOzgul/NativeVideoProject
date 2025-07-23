@@ -1,6 +1,18 @@
-import React from "react";
-import { Platform } from "react-native";
-import { WebView } from "react-native-webview";
+import { alexanderHtmlFile } from "@/assets/html/characters/alexander";
+import { fiaHtmlFile } from "@/assets/html/characters/fia";
+import { godfreyHtmlFile } from "@/assets/html/characters/godfrey";
+import { godrickHtmlFile } from "@/assets/html/characters/godrick";
+import { maleniaHtmlFile } from "@/assets/html/characters/malenia";
+import { margitHtmlFile } from "@/assets/html/characters/margit";
+import { marikaHtmlFile } from "@/assets/html/characters/marika";
+import { melinaHtmlFile } from "@/assets/html/characters/melina";
+import { midraHtmlFile } from "@/assets/html/characters/midra";
+import { radahnHtmlFile } from "@/assets/html/characters/radahn";
+import { ranniHtmlFile } from "@/assets/html/characters/ranni";
+import { useRouter } from "expo-router";
+
+import React, { useState } from "react";
+import { WebView, WebViewProps } from "react-native-webview";
 
 type Page =
   | "midra"
@@ -15,64 +27,71 @@ type Page =
   | "alexander"
   | "fia";
 
-const localUris: Record<Page, { uri: string } | number> = {
-  midra:
-    Platform.OS === "android"
-      ? { uri: "file:///android_asset/midra.html" }
-      : require("./assets/midra.html"),
-  melina:
-    Platform.OS === "android"
-      ? { uri: "file:///android_asset/melina.html" }
-      : require("./assets/melina.html"),
-  margit:
-    Platform.OS === "android"
-      ? { uri: "file:///android_asset/margit.html" }
-      : require("./assets/margit.html"),
-  godrick:
-    Platform.OS === "android"
-      ? { uri: "file:///android_asset/godrick.html" }
-      : require("./assets/godrick.html"),
-  ranni:
-    Platform.OS === "android"
-      ? { uri: "file:///android_asset/ranni.html" }
-      : require("./assets/ranni.html"),
-  radahn:
-    Platform.OS === "android"
-      ? { uri: "file:///android_asset/radahn.html" }
-      : require("./assets/radahn.html"),
-  malenia:
-    Platform.OS === "android"
-      ? { uri: "file:///android_asset/malenia.html" }
-      : require("./assets/malenia.html"),
-  godfrey:
-    Platform.OS === "android"
-      ? { uri: "file:///android_asset/godfrey.html" }
-      : require("./assets/godfrey.html"),
-  marika:
-    Platform.OS === "android"
-      ? { uri: "file:///android_asset/marika.html" }
-      : require("./assets/marika.html"),
-  alexander:
-    Platform.OS === "android"
-      ? { uri: "file:///android_asset/alexander.html" }
-      : require("./assets/alexander.html"),
-  fia:
-    Platform.OS === "android"
-      ? { uri: "file:///android_asset/fia.html" }
-      : require("./assets/fia.html"),
+interface CharacterViewProps {
+  page: Page;
+}
+const htmlContents: Record<Page, WebViewProps["source"]> = {
+  alexander: { html: alexanderHtmlFile },
+  midra: { html: midraHtmlFile },
+  melina: { html: melinaHtmlFile },
+  margit: { html: margitHtmlFile },
+  godrick: { html: godrickHtmlFile },
+  ranni: { html: ranniHtmlFile },
+  radahn: { html: radahnHtmlFile },
+  malenia: { html: maleniaHtmlFile },
+  godfrey: { html: godfreyHtmlFile },
+  marika: { html: marikaHtmlFile },
+  fia: { html: fiaHtmlFile },
 };
 
-export function characterViewProv({ page }: { page: Page }) {
-  const source = localUris[page];
-  const remoteUri = { uri: `https://yourdomain.com/${page}.html` };
+export function CharacterViewProv({ page }: CharacterViewProps) {
+  const [useRemote, setUseRemote] = useState(false);
+
+  const handleError = () => {
+    console.log(`error ${page}`);
+    setUseRemote(true);
+  };
+  const router = useRouter();
+
+  const handleMessage = (event: any) => {
+    console.log("Message ");
+
+    try {
+      const data = JSON.parse(event.nativeEvent.data);
+      if (data.type === "navigate") {
+        const characterId = data.character;
+        switch (characterId) {
+          default:
+            console.log(characterId);
+            router.push({
+              pathname: "/(public)/(tabs)/Character",
+              params: {
+                characterId: characterId,
+              },
+            });
+        }
+      }
+    } catch (error) {
+      console.error("Message parsing error:", error);
+    }
+  };
+
   return (
     <WebView
       originWhitelist={["*"]}
-      allowFileAccess
-      source={source}
-      onError={() => {
-        (this as any).setState({ source: remoteUri });
+      source={htmlContents[page]}
+      onError={handleError}
+      onHttpError={(syntheticEvent) => {
+        const { nativeEvent } = syntheticEvent;
+        console.log("WebView er: ", nativeEvent);
       }}
+      onLoadEnd={(syntheticEvent) => {
+        const { nativeEvent } = syntheticEvent;
+        console.log("WebView loaded: ", nativeEvent.url);
+      }}
+      onMessage={handleMessage}
+      style={{ flex: 1 }}
     />
   );
 }
+export default CharacterViewProv;

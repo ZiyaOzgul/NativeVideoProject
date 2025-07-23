@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+export const godfreyHtmlFile = ` <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Margit - The Fell Omen | Elden Ring</title>
+    <title>Melina - The Kindling Maiden | Elden Ring</title>
     <style>
       * {
         margin: 0;
@@ -284,17 +284,17 @@
   </head>
   <body>
     <div class="container">
-      <a href="index.html" class="back-button"> ← Back to Character List </a>
+     
 
       <div class="character-header">
         <img
           class="character-image"
-          src="https://static.wikia.nocookie.net/eldenring/images/4/4c/ER_margit_the_fell.png/revision/latest/scale-to-width-down/1000?cb=20220219215749"
-          alt="Margit"
+          src="https://static.wikia.nocookie.net/eldenring/images/4/43/ER_Godrick_the_Grafted.jpg/revision/latest/scale-to-width-down/1000?cb=20220417190541"
+          alt="Malenia"
         />
-        <h1 class="character-name glow-effect">Margit</h1>
-        <p class="character-title">The Fell Omen</p>
-        <div class="character-type">Boss</div>
+        <h1 class="character-name glow-effect">Godfrey</h1>
+        <p class="character-title">The First Elden Lord</p>
+        <div class="character-type">Elden Lord</div>
       </div>
 
       <div class="ornament">⚔️ ⚡ ⚔️</div>
@@ -302,35 +302,36 @@
       <div class="character-content">
         <h2 class="section-title">Story & Lore</h2>
         <div class="description">
-          Margit the Fell Omen stands as the first major obstacle in the
-          Tarnished's path to claiming the Elden Ring. Born an Omen, he was
-          cursed with horns and considered a bad omen by the Golden Order.
-          Despite this, Margit has devoted himself to protecting the Erdtree and
-          preventing any Tarnished from becoming Elden Lord. He wields powerful
-          sorceries and spectral weapons, manifesting golden hammers and blades
-          in combat. His unwavering loyalty to the Golden Order drives him to
-          hunt down Tarnished warriors across the Lands Between.
+          Godfrey, also known as Hoarah Loux, was the first Elden Lord and
+          husband to Queen Marika. A legendary warrior chieftain, he was chosen
+          by Marika to be her consort and help establish the Golden Order. After
+          conquering the Lands Between's enemies, Marika stripped him and his
+          followers of grace, banishing them to become the first Tarnished. His
+          lion companion, Serosh, helps contain his savage bloodlust in battle.
+          When grace returns to guide the Tarnished back to the Lands Between,
+          Godfrey returns as their greatest champion, destined to face them in
+          the final battle for the throne.
         </div>
 
-        <div class="quote">"Put these foolish ambitions to rest."</div>
+        <div class="quote">"Brave Tarnished, thy strength befits a crown."</div>
 
         <h2 class="section-title">Character Details</h2>
         <div class="stats-grid">
           <div class="stat-item">
-            <div class="stat-label">Type</div>
-            <div class="stat-value">Omen Boss</div>
+            <div class="stat-label">Former Title</div>
+            <div class="stat-value">Elden Lord</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Location</div>
-            <div class="stat-value">Stormveil Castle</div>
+            <div class="stat-label">True Name</div>
+            <div class="stat-value">Hoarah Loux</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Weapons</div>
-            <div class="stat-value">Spectral Armaments</div>
+            <div class="stat-label">Companion</div>
+            <div class="stat-value">Serosh</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Allegiance</div>
-            <div class="stat-value">Golden Order</div>
+            <div class="stat-label">Status</div>
+            <div class="stat-value">First Tarnished</div>
           </div>
         </div>
       </div>
@@ -338,18 +339,17 @@
       <div class="character-navigation">
         <h2 class="nav-title">Other Characters</h2>
         <div class="character-links">
-          <a href="melina.html" class="character-link">Melina</a>
-          <a href="margit.html" class="character-link current">Margit</a>
-          <a href="godrick.html" class="character-link">Godrick</a>
-          <a href="ranni.html" class="character-link">Ranni</a>
-          <a href="radahn.html" class="character-link">Radahn</a>
-          <a href="malenia.html" class="character-link">Malenia</a>
-
-          <a href="godfrey.html" class="character-link">Godfrey</a>
-          <a href="marika.html" class="character-link">Queen Marika</a>
-          <a href="midra.html" class="character-link current">Midra</a>
-          <a href="alexander.html" class="character-link">Alexander</a>
-          <a href="fia.html" class="character-link">Fia</a>
+        <a href="#melina" class="character-link current"  onclick="navigateToCharacter('melina')">Melina</a>
+          <a href="#margit" class="character-link"  onclick="navigateToCharacter('margit')">Margit</a>
+          <a href="#godrick" class="character-link"  onclick="navigateToCharacter('godrick')">Godrick</a>
+          <a href="#ranni" class="character-link"  onclick="navigateToCharacter('ranni')">Ranni</a>
+          <a href="#radahn" class="character-link"  onclick="navigateToCharacter('radahn')">Radahn</a>
+          <a href="#malenia" class="character-link"  onclick="navigateToCharacter('malenia')">Malenia</a>
+          <a href="#godfrey" class="character-link"  onclick="navigateToCharacter('godfrey')">Godfrey</a>
+          <a href="#marika" class="character-link"  onclick="navigateToCharacter('marika')">Queen Marika</a>
+          <a href="#midra" class="character-link current" onclick="navigateToCharacter('midra')" >Midra</a>
+          <a href="#alexander" class="character-link"  onclick="navigateToCharacter('alexander')">Alexander</a>
+          <a href="#fia" class="character-link"  onclick="navigateToCharacter('fia')">Fia</a>
         </div>
       </div>
 
@@ -357,6 +357,18 @@
     </div>
 
     <script>
+   function navigateToCharacter(characterId) {
+        if (window.ReactNativeWebView) {
+          window.ReactNativeWebView.postMessage(
+            JSON.stringify({
+              type: "navigate",
+              character: characterId,
+            })
+          );
+        } else {
+          console.log("Navigating to character:", characterId);
+        }
+      }
       document.addEventListener("DOMContentLoaded", function () {
         const elements = document.querySelectorAll(
           ".character-header, .character-content, .character-navigation"
@@ -374,3 +386,4 @@
     </script>
   </body>
 </html>
+`;

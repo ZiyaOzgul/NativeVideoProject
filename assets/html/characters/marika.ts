@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+export const marikaHtmlFile = `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -284,7 +284,7 @@
   </head>
   <body>
     <div class="container">
-      <a href="index.html" class="back-button"> ← Back to Character List </a>
+     
 
       <div class="character-header">
         <img
@@ -292,9 +292,9 @@
           src="https://static.wikia.nocookie.net/eldenring/images/4/43/ER_Godrick_the_Grafted.jpg/revision/latest/scale-to-width-down/1000?cb=20220417190541"
           alt="Malenia"
         />
-        <h1 class="character-name glow-effect">Malenia</h1>
-        <p class="character-title">Blade of Miquella</p>
-        <div class="character-type">Demigod</div>
+        <h1 class="character-name glow-effect">Queen Marika</h1>
+        <p class="character-title">The Eternal</p>
+        <div class="character-type">Goddess</div>
       </div>
 
       <div class="ornament">⚔️ ⚡ ⚔️</div>
@@ -302,38 +302,39 @@
       <div class="character-content">
         <h2 class="section-title">Story & Lore</h2>
         <div class="description">
-          Malenia, Blade of Miquella, is perhaps the most feared warrior in all
-          the Lands Between. Born with the curse of scarlet rot, she has never
-          known defeat despite her affliction slowly consuming her body. Her
-          prosthetic limbs, crafted by the skilled artisans of the Haligtree,
-          allow her to fight with deadly grace and precision. Utterly devoted to
-          her twin brother Miquella, she has waited centuries in the Haligtree
-          for his return from his cocoon. Her legendary duel with Radahn ended
-          in stalemate when she unleashed the scarlet rot in its full fury,
-          blooming into the Goddess of Rot herself.
+          Queen Marika the Eternal is the reigning goddess of the Lands Between
+          and vessel of the Elden Ring. Originally a Numen from a distant land,
+          she ascended to godhood and established the Golden Order that governs
+          the realm. Marika is both the mother of several demigods and the
+          architect of their tragic fates. In her final act of rebellion against
+          the Greater Will, she shattered the Elden Ring, triggering the events
+          that would lead to the Shattering war. She now exists imprisoned
+          within the Erdtree, crucified upon a rune arc, sharing her body with
+          her male alter-ego Radagon.
         </div>
 
         <div class="quote">
-          "I am Malenia. Blade of Miquella. And I have never known defeat."
+          "Hear me, Demigods. My children beloved. Make of thyselves that which
+          ye desire. Be it a Lord. Be it a God."
         </div>
 
         <h2 class="section-title">Character Details</h2>
         <div class="stats-grid">
           <div class="stat-item">
-            <div class="stat-label">Curse</div>
-            <div class="stat-value">Scarlet Rot</div>
+            <div class="stat-label">Origin</div>
+            <div class="stat-value">Numen</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Weapon</div>
-            <div class="stat-value">Hand of Malenia</div>
+            <div class="stat-label">Vessel</div>
+            <div class="stat-value">Elden Ring</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Devotion</div>
-            <div class="stat-value">Miquella</div>
+            <div class="stat-label">Order</div>
+            <div class="stat-value">Golden Order</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Form</div>
-            <div class="stat-value">Goddess of Rot</div>
+            <div class="stat-label">Other Half</div>
+            <div class="stat-value">Radagon</div>
           </div>
         </div>
       </div>
@@ -341,17 +342,17 @@
       <div class="character-navigation">
         <h2 class="nav-title">Other Characters</h2>
         <div class="character-links">
-          <a href="melina.html" class="character-link current">Melina</a>
-          <a href="margit.html" class="character-link">Margit</a>
-          <a href="godrick.html" class="character-link">Godrick</a>
-          <a href="ranni.html" class="character-link">Ranni</a>
-          <a href="radahn.html" class="character-link">Radahn</a>
-          <a href="malenia.html" class="character-link">Malenia</a>
-          <a href="godfrey.html" class="character-link">Godfrey</a>
-          <a href="marika.html" class="character-link">Queen Marika</a>
-          <a href="midra.html" class="character-link current">Midra</a>
-          <a href="alexander.html" class="character-link">Alexander</a>
-          <a href="fia.html" class="character-link">Fia</a>
+         <a href="#melina" class="character-link current"  onclick="navigateToCharacter('melina')">Melina</a>
+          <a href="#margit" class="character-link"  onclick="navigateToCharacter('margit')">Margit</a>
+          <a href="#godrick" class="character-link"  onclick="navigateToCharacter('godrick')">Godrick</a>
+          <a href="#ranni" class="character-link"  onclick="navigateToCharacter('ranni')">Ranni</a>
+          <a href="#radahn" class="character-link"  onclick="navigateToCharacter('radahn')">Radahn</a>
+          <a href="#malenia" class="character-link"  onclick="navigateToCharacter('malenia')">Malenia</a>
+          <a href="#godfrey" class="character-link"  onclick="navigateToCharacter('godfrey')">Godfrey</a>
+          <a href="#marika" class="character-link"  onclick="navigateToCharacter('marika')">Queen Marika</a>
+          <a href="#midra" class="character-link current" onclick="navigateToCharacter('midra')" >Midra</a>
+          <a href="#alexander" class="character-link"  onclick="navigateToCharacter('alexander')">Alexander</a>
+          <a href="#fia" class="character-link"  onclick="navigateToCharacter('fia')">Fia</a>
         </div>
       </div>
 
@@ -359,6 +360,18 @@
     </div>
 
     <script>
+   function navigateToCharacter(characterId) {
+        if (window.ReactNativeWebView) {
+          window.ReactNativeWebView.postMessage(
+            JSON.stringify({
+              type: "navigate",
+              character: characterId,
+            })
+          );
+        } else {
+          console.log("Navigating to character:", characterId);
+        }
+      }
       document.addEventListener("DOMContentLoaded", function () {
         const elements = document.querySelectorAll(
           ".character-header, .character-content, .character-navigation"
@@ -376,3 +389,4 @@
     </script>
   </body>
 </html>
+`;

@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+export const margitHtmlFile = `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Melina - The Kindling Maiden | Elden Ring</title>
+    <title>Margit - The Fell Omen | Elden Ring</title>
     <style>
       * {
         margin: 0;
@@ -284,17 +284,17 @@
   </head>
   <body>
     <div class="container">
-      <a href="index.html" class="back-button"> ← Back to Character List </a>
+     
 
       <div class="character-header">
         <img
           class="character-image"
-          src="https://eldenring.wiki.fextralife.com/file/Elden-Ring/er_melina_intro_2.png"
-          alt="Melina"
+          src="https://static.wikia.nocookie.net/eldenring/images/4/4c/ER_margit_the_fell.png/revision/latest/scale-to-width-down/1000?cb=20220219215749"
+          alt="Margit"
         />
-        <h1 class="character-name glow-effect">Melina</h1>
-        <p class="character-title">The Kindling Maiden</p>
-        <div class="character-type">Guide</div>
+        <h1 class="character-name glow-effect">Margit</h1>
+        <p class="character-title">The Fell Omen</p>
+        <div class="character-type">Boss</div>
       </div>
 
       <div class="ornament">⚔️ ⚡ ⚔️</div>
@@ -302,39 +302,35 @@
       <div class="character-content">
         <h2 class="section-title">Story & Lore</h2>
         <div class="description">
-          Melina is an enigmatic figure who appears before the Tarnished at the
-          beginning of their journey. She serves as a guide and companion,
-          offering to act as their maiden in exchange for being taken to the
-          Erdtree. Melina possesses the ability to turn runes into strength and
-          can summon Torrent, the spectral steed. Her true nature and origins
-          remain shrouded in mystery, though she claims to have been burned and
-          bodyless. She speaks of a purpose given to her by her mother at the
-          foot of the Erdtree, and her destiny seems intertwined with fire and
-          sacrifice.
+          Margit the Fell Omen stands as the first major obstacle in the
+          Tarnished's path to claiming the Elden Ring. Born an Omen, he was
+          cursed with horns and considered a bad omen by the Golden Order.
+          Despite this, Margit has devoted himself to protecting the Erdtree and
+          preventing any Tarnished from becoming Elden Lord. He wields powerful
+          sorceries and spectral weapons, manifesting golden hammers and blades
+          in combat. His unwavering loyalty to the Golden Order drives him to
+          hunt down Tarnished warriors across the Lands Between.
         </div>
 
-        <div class="quote">
-          "I can play the role of maiden, turning rune fragments into strength
-          to aid you in your travels."
-        </div>
+        <div class="quote">"Put these foolish ambitions to rest."</div>
 
         <h2 class="section-title">Character Details</h2>
         <div class="stats-grid">
           <div class="stat-item">
-            <div class="stat-label">Role</div>
-            <div class="stat-value">Maiden Guide</div>
+            <div class="stat-label">Type</div>
+            <div class="stat-value">Omen Boss</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Origin</div>
-            <div class="stat-value">Unknown</div>
+            <div class="stat-label">Location</div>
+            <div class="stat-value">Stormveil Castle</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Abilities</div>
-            <div class="stat-value">Rune Conversion</div>
+            <div class="stat-label">Weapons</div>
+            <div class="stat-value">Spectral Armaments</div>
           </div>
           <div class="stat-item">
-            <div class="stat-label">Mount Provider</div>
-            <div class="stat-value">Torrent</div>
+            <div class="stat-label">Allegiance</div>
+            <div class="stat-value">Golden Order</div>
           </div>
         </div>
       </div>
@@ -342,18 +338,17 @@
       <div class="character-navigation">
         <h2 class="nav-title">Other Characters</h2>
         <div class="character-links">
-          <a href="melina.html" class="character-link current">Melina</a>
-          <a href="margit.html" class="character-link">Margit</a>
-          <a href="godrick.html" class="character-link">Godrick</a>
-          <a href="ranni.html" class="character-link">Ranni</a>
-          <a href="radahn.html" class="character-link">Radahn</a>
-          <a href="malenia.html" class="character-link">Malenia</a>
-
-          <a href="godfrey.html" class="character-link">Godfrey</a>
-          <a href="marika.html" class="character-link">Queen Marika</a>
-          <a href="midra.html" class="character-link current">Midra</a>
-          <a href="alexander.html" class="character-link">Alexander</a>
-          <a href="fia.html" class="character-link">Fia</a>
+         <a href="#melina" class="character-link current"  onclick="navigateToCharacter('melina')">Melina</a>
+          <a href="#margit" class="character-link"  onclick="navigateToCharacter('margit')">Margit</a>
+          <a href="#godrick" class="character-link"  onclick="navigateToCharacter('godrick')">Godrick</a>
+          <a href="#ranni" class="character-link"  onclick="navigateToCharacter('ranni')">Ranni</a>
+          <a href="#radahn" class="character-link"  onclick="navigateToCharacter('radahn')">Radahn</a>
+          <a href="#malenia" class="character-link"  onclick="navigateToCharacter('malenia')">Malenia</a>
+          <a href="#godfrey" class="character-link"  onclick="navigateToCharacter('godfrey')">Godfrey</a>
+          <a href="#marika" class="character-link"  onclick="navigateToCharacter('marika')">Queen Marika</a>
+          <a href="#midra" class="character-link current" onclick="navigateToCharacter('midra')" >Midra</a>
+          <a href="#alexander" class="character-link"  onclick="navigateToCharacter('alexander')">Alexander</a>
+          <a href="#fia" class="character-link"  onclick="navigateToCharacter('fia')">Fia</a>
         </div>
       </div>
 
@@ -361,6 +356,18 @@
     </div>
 
     <script>
+   function navigateToCharacter(characterId) {
+        if (window.ReactNativeWebView) {
+          window.ReactNativeWebView.postMessage(
+            JSON.stringify({
+              type: "navigate",
+              character: characterId,
+            })
+          );
+        } else {
+          console.log("Navigating to character:", characterId);
+        }
+      }
       document.addEventListener("DOMContentLoaded", function () {
         const elements = document.querySelectorAll(
           ".character-header, .character-content, .character-navigation"
@@ -378,3 +385,4 @@
     </script>
   </body>
 </html>
+`;

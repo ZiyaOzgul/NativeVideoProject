@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import React from "react";
-import { Alert, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { WebView } from "react-native-webview";
 
 const index = () => {
@@ -268,20 +268,7 @@ const index = () => {
           <div class="character-type">Demigod</div>
         </a>
 
-        <a
-          href="#torrent"
-          class="character-card"
-          onclick="navigateToCharacter('torrent')"
-        >
-          <div class="character-name">Torrent</div>
-          <div class="character-title">The Spectral Steed</div>
-          <div class="character-description">
-            A loyal spectral horse that aids the Tarnished in their journey
-            across the Lands Between.
-          </div>
-          <div class="character-type">Companion</div>
-        </a>
-
+       
         <a
           href="#godfrey"
           class="character-card"
@@ -310,18 +297,7 @@ const index = () => {
           <div class="character-type">Goddess</div>
         </a>
 
-        <a
-          href="#blaidd"
-          class="character-card"
-          onclick="navigateToCharacter('blaidd')"
-        >
-          <div class="character-name">Blaidd</div>
-          <div class="character-title">The Half-Wolf</div>
-          <div class="character-description">
-            A loyal half-wolf warrior who serves Ranni the Witch as her shadow.
-          </div>
-          <div class="character-type">Warrior</div>
-        </a>
+        
 
         <a
           href="#alexander"
@@ -368,7 +344,7 @@ const index = () => {
 
     <script>
       function navigateToCharacter(characterId) {
-        // React Native WebView ile iletişim kurma
+     
         if (window.ReactNativeWebView) {
           window.ReactNativeWebView.postMessage(
             JSON.stringify({
@@ -377,7 +353,7 @@ const index = () => {
             })
           );
         } else {
-          // Fallback for testing in browser
+          
           console.log("Navigating to character:", characterId);
           alert("Would navigate to: " + characterId);
         }
@@ -401,7 +377,7 @@ const index = () => {
 </html>
 
 `;
-  const htmlContentImport = require("@/assets/html/base.html");
+
   const router = useRouter();
   const handleMessage = (event: any) => {
     try {
@@ -411,24 +387,46 @@ const index = () => {
         switch (characterId) {
           case "melina":
             console.log("melina");
-
+            router.push({
+              pathname: "/(public)/(tabs)/Character",
+              params: {
+                characterId: "melina",
+              },
+            });
             break;
           case "midra":
             console.log("midra");
-
+            router.push({
+              pathname: "/(public)/(tabs)/Character",
+              params: {
+                characterId: "midra",
+              },
+            });
             break;
           case "margit":
-            Alert.alert("Navigation", "Margit sayfasına yönlendiriliyor...");
+            router.push({
+              pathname: "/(public)/(tabs)/Character",
+              params: {
+                characterId: "margit",
+              },
+            });
             break;
           case "godrick":
-            Alert.alert("Navigation", "Godrick sayfasına yönlendiriliyor...");
+            router.push({
+              pathname: "/(public)/(tabs)/Character",
+              params: {
+                characterId: "godrick",
+              },
+            });
             break;
 
           default:
-            Alert.alert(
-              "Navigation",
-              `${characterId} sayfasına yönlendiriliyor...`
-            );
+            router.push({
+              pathname: "/(public)/(tabs)/Character",
+              params: {
+                characterId: characterId,
+              },
+            });
         }
       }
     } catch (error) {
