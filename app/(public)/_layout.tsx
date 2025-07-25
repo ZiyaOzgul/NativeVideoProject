@@ -9,9 +9,7 @@ const Layout = () => {
         },
         headerShown: false,
       }}
-    >
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-    </Stack>
+    ></Stack>
   );
 };
 export default Layout;

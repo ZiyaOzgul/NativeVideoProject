@@ -14,7 +14,7 @@ const Video = () => {
   const testVideoData = require("@/assets/videos/Midra.mp4");
   return (
     <View style={styles.container}>
-      <VideoPlayerComp videoSource={testVideoData} />
+      <VideoPlayerComp videoSources={testVideoData} />
     </View>
   );
 };

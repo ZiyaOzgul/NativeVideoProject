@@ -1,7 +1,7 @@
 import { useRouter } from "expo-router";
 import React from "react";
 import { StyleSheet, View } from "react-native";
-import { WebView } from "react-native-webview";
+import WebView from "react-native-webview";
 
 const index = () => {
   const htmlContent = `
@@ -268,7 +268,6 @@ const index = () => {
           <div class="character-type">Demigod</div>
         </a>
 
-       
         <a
           href="#godfrey"
           class="character-card"
@@ -296,8 +295,6 @@ const index = () => {
           </div>
           <div class="character-type">Goddess</div>
         </a>
-
-        
 
         <a
           href="#alexander"
@@ -344,7 +341,7 @@ const index = () => {
 
     <script>
       function navigateToCharacter(characterId) {
-     
+
         if (window.ReactNativeWebView) {
           window.ReactNativeWebView.postMessage(
             JSON.stringify({
@@ -353,13 +350,12 @@ const index = () => {
             })
           );
         } else {
-          
+
           console.log("Navigating to character:", characterId);
           alert("Would navigate to: " + characterId);
         }
       }
 
-    
       document.addEventListener("DOMContentLoaded", function () {
         const cards = document.querySelectorAll(".character-card");
         cards.forEach((card, index) => {

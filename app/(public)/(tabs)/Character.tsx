@@ -24,9 +24,38 @@ const Character = () => {
     <View style={styles.container}>
       <TouchableOpacity
         onPress={() => router.push("/")}
-        style={styles.backContainer}
+        style={
+          characterId == "midra"
+            ? styles.backContainerMidra
+            : styles.backContainerNormal
+        }
       >
-        <AntDesign name="left" size={24} color="#ff6b35" />
+        <AntDesign
+          name="left"
+          size={24}
+          color={characterId == "midra" ? "#ff6b35" : "#d4af37"}
+        />
+      </TouchableOpacity>
+      <TouchableOpacity
+        onPress={() => {
+          router.push({
+            pathname: "/(public)/(tabs)/Video",
+            params: {
+              characterId: characterId,
+            },
+          });
+        }}
+        style={
+          characterId == "midra"
+            ? styles.videoContainerMidra
+            : styles.videoContainerNormal
+        }
+      >
+        <AntDesign
+          name="videocamera"
+          size={24}
+          color={characterId == "midra" ? "#ff6b35" : "#d4af37"}
+        />
       </TouchableOpacity>
       <CharacterViewProv page={characterId} />
     </View>
@@ -41,7 +70,7 @@ const styles = StyleSheet.create({
     position: "relative",
   },
 
-  backContainer: {
+  backContainerMidra: {
     backgroundColor: "rgba(255,107,53,0.1)",
     borderWidth: 2,
     borderColor: "#ff6b35",
@@ -55,6 +84,54 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: heightPercentageToDP(2),
     left: widthPercentageToDP(2),
+    zIndex: 10,
+  },
+  backContainerNormal: {
+    backgroundColor: "rgba(212,175,55,0.1)",
+    borderWidth: 2,
+    borderColor: "#d4af37",
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 25,
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 30,
+    width: widthPercentageToDP(20),
+    position: "absolute",
+    top: heightPercentageToDP(2),
+    left: widthPercentageToDP(2),
+    zIndex: 10,
+  },
+  videoContainerMidra: {
+    backgroundColor: "rgba(255,107,53,0.1)",
+    borderWidth: 2,
+    borderColor: "#ff6b35",
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 25,
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 30,
+    width: widthPercentageToDP(20),
+    position: "absolute",
+    top: heightPercentageToDP(2),
+    right: widthPercentageToDP(2),
+    zIndex: 10,
+  },
+  videoContainerNormal: {
+    backgroundColor: "rgba(212,175,55,0.1)",
+    borderWidth: 2,
+    borderColor: "#d4af37",
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 25,
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 30,
+    width: widthPercentageToDP(20),
+    position: "absolute",
+    top: heightPercentageToDP(2),
+    right: widthPercentageToDP(2),
     zIndex: 10,
   },
   backText: {
