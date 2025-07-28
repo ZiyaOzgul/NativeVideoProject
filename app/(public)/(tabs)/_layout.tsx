@@ -1,4 +1,4 @@
-import { Tabs } from "expo-router";
+import { Tabs, useLocalSearchParams } from "expo-router";
 import { useEffect } from "react";
 import { Image } from "react-native";
 import Animated, {
@@ -10,8 +10,10 @@ import Animated, {
 import { heightPercentageToDP } from "react-native-responsive-screen";
 
 const layout = () => {
+  const params = useLocalSearchParams();
   const translateY = useSharedValue(60);
   const opacity = useSharedValue(0);
+  console.log(params.fullscreen);
 
   useEffect(() => {
     translateY.value = withTiming(0, {
@@ -29,6 +31,8 @@ const layout = () => {
     transform: [{ translateY: translateY.value }],
     opacity: opacity.value,
   }));
+  console.log(params.fullscreen);
+
   return (
     <Tabs
       screenOptions={{
@@ -43,11 +47,10 @@ const layout = () => {
           shadowOffset: { width: 0, height: 0 },
           shadowOpacity: 0,
           shadowRadius: 0,
-
+          display: params.fullscreen === "true" ? "none" : "flex",
           marginTop: 0,
           paddingTop: 0,
         },
-
         tabBarLabelStyle: {
           paddingVertical: heightPercentageToDP(0.8),
           fontFamily: "Rubik_400Regular",
@@ -74,13 +77,6 @@ const layout = () => {
                 animatedStyle,
               ]}
             >
-              {/* style={{
-                height: 1,
-                justifyContent: "center",
-                paddingBottom: heightPercentageToDP(2.8),
-                alignItems: "center",
-              }} */}
-
               {focused ? (
                 <Image
                   source={require("@/assets/images/video.png")}
@@ -103,7 +99,7 @@ const layout = () => {
             </Animated.View>
           ),
         }}
-      />{" "}
+      />
       <Tabs.Screen
         name="Character"
         options={{
@@ -120,16 +116,9 @@ const layout = () => {
                 animatedStyle,
               ]}
             >
-              {/* style={{
-                height: 1,
-                justifyContent: "center",
-                paddingBottom: heightPercentageToDP(2.8),
-                alignItems: "center",
-              }} */}
-
               {focused ? (
                 <Image
-                  source={require("@/assets/images/menu.png")}
+                  source={require("@/assets/images/swordsman.png")}
                   style={{
                     height: heightPercentageToDP(5),
                     width: heightPercentageToDP(5),
@@ -138,7 +127,7 @@ const layout = () => {
                 />
               ) : (
                 <Image
-                  source={require("@/assets/images/menuUnclick.png")}
+                  source={require("@/assets/images/swordsmanUnclick.png")}
                   style={{
                     height: heightPercentageToDP(5),
                     width: heightPercentageToDP(5),

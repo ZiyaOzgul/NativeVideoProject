@@ -1,8 +1,10 @@
+// components/CustomVideoPlayer.tsx
 import React, { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   BackHandler,
   Dimensions,
+  Pressable,
   StatusBar,
   StyleSheet,
   Text,
@@ -11,6 +13,7 @@ import {
 } from "react-native";
 import Orientation from "react-native-orientation-locker";
 import { heightPercentageToDP } from "react-native-responsive-screen";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Video, {
   OnLoadData,
   OnProgressData,
@@ -23,297 +26,274 @@ interface CustomVideoPlayerProps {
 
 type PlaybackRate = 0.5 | 0.75 | 1.0 | 1.25 | 1.5 | 2.0;
 
-const CustomVideoPlayer: React.FC<CustomVideoPlayerProps> = ({
+export default function CustomVideoPlayer({
   videoSources,
-}) => {
+}: CustomVideoPlayerProps) {
   const videoRef = useRef<VideoRef>(null);
+  const insets = useSafeAreaInsets();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(true);
   const [muted, setMuted] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [playbackRate, setPlaybackRate] = useState<PlaybackRate>(1.0);
+  const [rate, setRate] = useState<PlaybackRate>(1.0);
   const [showControls, setShowControls] = useState(true);
-  const [lastTapTime, setLastTapTime] = useState(0);
+  const [lastTap, setLastTap] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [screenWidth, setScreenWidth] = useState(
-    Dimensions.get("window").width
-  );
   const [isLoading, setIsLoading] = useState(false);
 
-  useEffect(() => {
-    const sub = Dimensions.addEventListener("change", ({ window }) =>
-      setScreenWidth(window.width)
-    );
-    return () => sub?.remove();
-  }, []);
+  const [videoSize, setVideoSize] = useState({
+    width: Dimensions.get("window").width,
+    height: 200,
+  });
 
   useEffect(() => {
-    const backAction = BackHandler.addEventListener("hardwareBackPress", () => {
-      if (isFullscreen) {
-        handleExitFullscreen();
-        return true;
+    const onChange = ({ window }: any) => {
+      const height = isFullscreen ? window.height : 200;
+      setVideoSize({ width: window.width, height });
+    };
+    const listener = Dimensions.addEventListener("change", onChange);
+    return () => listener.remove();
+  }, [isFullscreen]);
+
+  useEffect(() => {
+    const backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      () => {
+        if (isFullscreen) {
+          exitFullscreen();
+          return true;
+        }
+        return false;
       }
-      return false;
-    });
-    return () => backAction.remove();
+    );
+    return () => backHandler.remove();
   }, [isFullscreen]);
 
   useEffect(() => {
     if (showControls) {
-      const timer = setTimeout(() => setShowControls(false), 4000);
-      return () => clearTimeout(timer);
+      const t = setTimeout(() => setShowControls(false), 3000);
+      return () => clearTimeout(t);
     }
   }, [showControls]);
-
-  const handleEnterFullscreen = () => {
-    setIsFullscreen(true);
-    Orientation.lockToLandscape();
-    StatusBar.setHidden(true, "slide");
-  };
-
-  const handleExitFullscreen = () => {
-    setIsFullscreen(false);
-    Orientation.lockToPortrait();
-    StatusBar.setHidden(false, "slide");
-  };
 
   const onLoad = (data: OnLoadData) => {
     setDuration(data.duration);
     setIsLoading(false);
   };
-
   const onProgress = (data: OnProgressData) => setCurrentTime(data.currentTime);
-
   const onLoadStart = () => setIsLoading(true);
-
   const onError = () => setIsLoading(false);
 
-  const seek = (time: number) => {
-    const newTime = Math.max(0, Math.min(time, duration));
-    videoRef.current?.seek(newTime);
-    setCurrentTime(newTime);
+  const togglePlay = () => {
+    setPaused((p) => !p);
+    setShowControls(true);
+  };
+  const toggleMute = () => setMuted((m) => !m);
+  const toggleRate = () => {
+    const rates: PlaybackRate[] = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
+    const next = rates[(rates.indexOf(rate) + 1) % rates.length];
+    setRate(next);
   };
 
+  const seek = (t: number) => {
+    const tm = Math.max(0, Math.min(t, duration));
+    videoRef.current?.seek(tm);
+    setCurrentTime(tm);
+  };
   const seekForward = () => seek(currentTime + 10);
   const seekBackward = () => seek(currentTime - 10);
 
-  const togglePlaybackRate = () => {
-    const rates: PlaybackRate[] = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
-    const next = rates[(rates.indexOf(playbackRate) + 1) % rates.length];
-    setPlaybackRate(next);
-  };
-
-  const formatTime = (sec: number) => {
-    const h = Math.floor(sec / 3600);
-    const m = Math.floor((sec % 3600) / 60);
-    const s = Math.floor(sec % 60);
-    return h > 0
-      ? `${h}:${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`
-      : `${m}:${s.toString().padStart(2, "0")}`;
-  };
-
-  const handleDoubleTap = (e: { locationX: number }) => {
+  const handleTap = (evt: any) => {
     const now = Date.now();
-    const isDouble = lastTapTime && now - lastTapTime < 300;
-    const half = screenWidth / 2;
-    if (isDouble) {
-      e.locationX > half ? seekForward() : seekBackward();
-    } else setShowControls(!showControls);
-    setLastTapTime(now);
+    if (lastTap && now - lastTap < 300) {
+      const x = evt.nativeEvent.locationX;
+      const half = videoSize.width / 2;
+      x > half ? seekForward() : seekBackward();
+    } else {
+      setShowControls(true);
+    }
+    setLastTap(now);
   };
 
-  const handleNextVideo = () => {
-    const next = (index + 1) % videoSources.length;
-    setIndex(next);
-    resetPlayback();
+  const enterFullscreen = () => {
+    setIsFullscreen(true);
+    Orientation.lockToLandscape();
+    StatusBar.setHidden(true);
+  };
+  const exitFullscreen = () => {
+    setIsFullscreen(false);
+    Orientation.lockToPortrait();
+    StatusBar.setHidden(false);
   };
 
-  const handlePrevVideo = () => {
-    const prev = (index - 1 + videoSources.length) % videoSources.length;
-    setIndex(prev);
-    resetPlayback();
-  };
+  const handleFullscreen = () =>
+    isFullscreen ? exitFullscreen() : enterFullscreen();
 
-  const resetPlayback = () => {
+  const nextVideo = () => {
+    setIndex((i) => (i + 1) % videoSources.length);
     setPaused(true);
     setCurrentTime(0);
     setDuration(0);
+    setRate(1.0);
+  };
+  const prevVideo = () => {
+    setIndex((i) => (i - 1 + videoSources.length) % videoSources.length);
+    setPaused(true);
+    setCurrentTime(0);
+    setDuration(0);
+    setRate(1.0);
+  };
+
+  const formatTime = (s: number) => {
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60)
+      .toString()
+      .padStart(2, "0");
+    return `${m}:${sec}`;
   };
 
   return (
-    <View style={isFullscreen ? styles.fullscreen : styles.container}>
-      <TouchableOpacity
-        style={styles.touchable}
-        onPress={(e) => handleDoubleTap(e.nativeEvent)}
-        activeOpacity={1}
-      >
+    <View style={[styles.wrapper, isFullscreen && { paddingTop: insets.top }]}>
+      <Pressable style={{ flex: 1 }} onPress={handleTap}>
         <Video
           ref={videoRef}
-          source={videoSources[index]}
-          style={
-            isFullscreen
-              ? { width: screenWidth, height: Dimensions.get("window").height }
-              : { width: screenWidth, height: 200 }
+          source={
+            typeof videoSources[index].uri === "string"
+              ? { uri: videoSources[index].uri }
+              : videoSources[index].uri
           }
+          style={{ width: videoSize.width, height: videoSize.height }}
           paused={paused}
           muted={muted}
-          rate={playbackRate}
+          rate={rate}
+          resizeMode="contain"
           onLoadStart={onLoadStart}
           onLoad={onLoad}
           onProgress={onProgress}
           onError={onError}
-          resizeMode="contain"
         />
+
         {isLoading && (
-          <View style={styles.loadingOverlay}>
+          <View style={styles.loading}>
             <ActivityIndicator size="large" color="#fff" />
           </View>
         )}
         {showControls && (
-          <View style={styles.controls}>
+          <View
+            style={[
+              styles.controls,
+              isFullscreen && {
+                padding: 16,
+                zIndex: 999,
+                position: "absolute",
+              },
+            ]}
+          >
             <View style={styles.topBar}>
               {isFullscreen && (
-                <TouchableOpacity
-                  onPress={handleExitFullscreen}
-                  style={styles.btn}
-                >
-                  <Text style={styles.text}>✕</Text>
+                <TouchableOpacity onPress={exitFullscreen} style={styles.btn}>
+                  <Text style={styles.icon}>✕</Text>
                 </TouchableOpacity>
               )}
-              <Text style={styles.text}>
+              <Text style={styles.time}>
                 {formatTime(currentTime)} / {formatTime(duration)}
               </Text>
-              <View style={styles.rightTop}>
-                <TouchableOpacity onPress={handlePrevVideo} style={styles.btn}>
-                  <Text style={styles.text}>⏮️</Text>
+              <View style={styles.topRight}>
+                <TouchableOpacity onPress={prevVideo} style={styles.btn}>
+                  <Text style={styles.icon}>⏮️</Text>
                 </TouchableOpacity>
-                <TouchableOpacity onPress={handleNextVideo} style={styles.btn}>
-                  <Text style={styles.text}>⏭️</Text>
+                <TouchableOpacity onPress={nextVideo} style={styles.btn}>
+                  <Text style={styles.icon}>⏭️</Text>
                 </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={togglePlaybackRate}
-                  style={styles.btn}
-                >
-                  <Text style={styles.text}>{playbackRate}x</Text>
+                <TouchableOpacity onPress={toggleRate} style={styles.btn}>
+                  <Text style={styles.icon}>{rate}x</Text>
                 </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => setMuted(!muted)}
-                  style={styles.btn}
-                >
-                  <Text style={styles.text}>{muted ? "🔇" : "🔊"}</Text>
+                <TouchableOpacity onPress={toggleMute} style={styles.btn}>
+                  <Text style={styles.icon}>{muted ? "🔇" : "🔊"}</Text>
                 </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={
-                    isFullscreen ? handleExitFullscreen : handleEnterFullscreen
-                  }
-                  style={styles.btn}
-                >
-                  <Text style={styles.text}>{isFullscreen ? "⤓" : "⤢"}</Text>
+                <TouchableOpacity onPress={handleFullscreen} style={styles.btn}>
+                  <Text style={styles.icon}>{isFullscreen ? "⤓" : "⤢"}</Text>
                 </TouchableOpacity>
               </View>
             </View>
-            <View style={styles.centerBar}>
-              <TouchableOpacity onPress={seekBackward} style={styles.seekBtn}>
-                <Text style={styles.seekText}>⏪</Text>
+            <View style={styles.middleBar}>
+              <TouchableOpacity onPress={seekBackward} style={styles.seek}>
+                <Text style={styles.icon}>⏪</Text>
               </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => setPaused(!paused)}
-                style={styles.playBtn}
-              >
-                <Text style={styles.playText}>{paused ? "▶️" : "⏸️"}</Text>
+              <TouchableOpacity onPress={togglePlay} style={styles.play}>
+                <Text style={styles.icon}>{paused ? "▶️" : "⏸️"}</Text>
               </TouchableOpacity>
-              <TouchableOpacity onPress={seekForward} style={styles.seekBtn}>
-                <Text style={styles.seekText}>⏩</Text>
+              <TouchableOpacity onPress={seekForward} style={styles.seek}>
+                <Text style={styles.icon}>⏩</Text>
               </TouchableOpacity>
             </View>
             <TouchableOpacity
-              style={styles.progressBarContainer}
+              style={styles.progressWrapper}
               onPress={(e) => {
-                const locX = e.nativeEvent.locationX;
-                const pos = (locX / (screenWidth - 32)) * 100;
-                seek((pos / 100) * duration);
+                const pos = e.nativeEvent.locationX / videoSize.width;
+                seek(pos * duration);
               }}
             >
               <View style={styles.progressBar}>
                 <View
                   style={[
-                    styles.progress,
-                    {
-                      width: `${
-                        duration > 0 ? (currentTime / duration) * 100 : 0
-                      }%`,
-                    },
+                    styles.progressFill,
+                    { width: `${(currentTime / duration) * 100}%` },
                   ]}
                 />
               </View>
             </TouchableOpacity>
           </View>
         )}
-      </TouchableOpacity>
+      </Pressable>
     </View>
   );
-};
-
-export default CustomVideoPlayer;
+}
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#000" },
-  fullscreen: {
-    flex: 1,
-    backgroundColor: "#000",
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    zIndex: 1,
+  wrapper: { flex: 1, backgroundColor: "#000" },
+  loading: {
+    ...StyleSheet.absoluteFillObject,
+    justifyContent: "center",
+    alignItems: "center",
   },
-  touchable: { flex: 1, justifyContent: "center", alignItems: "center" },
   controls: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: "rgba(0,0,0,0.4)",
     justifyContent: "space-between",
-    padding: 16,
+    backgroundColor: "rgba(0,0,0,0.4)",
   },
   topBar: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
   },
-  btn: { marginLeft: 12, padding: 8 },
-  text: { color: "#fff", fontSize: 14, fontWeight: "600" },
-  rightTop: { flexDirection: "row", alignItems: "center" },
-  centerBar: {
+  btn: { padding: 8 },
+  icon: { color: "#fff", fontSize: heightPercentageToDP(3) },
+  time: { color: "#fff", fontSize: heightPercentageToDP(2) },
+  topRight: { flexDirection: "row", alignItems: "center" },
+  middleBar: {
     flexDirection: "row",
-    alignItems: "center",
     justifyContent: "center",
+    alignItems: "center",
     gap: 20,
   },
-  playBtn: {
+  play: {
     padding: 16,
     backgroundColor: "rgba(255,255,255,0.3)",
     borderRadius: 32,
   },
-  seekBtn: {
+  seek: {
     padding: 12,
     backgroundColor: "rgba(255,255,255,0.2)",
     borderRadius: 24,
   },
-  playText: { fontSize: heightPercentageToDP(4) },
-  seekText: { fontSize: heightPercentageToDP(3) },
-  progressBarContainer: { paddingVertical: 10 },
+  progressWrapper: { paddingVertical: 10 },
   progressBar: {
     height: 4,
     backgroundColor: "rgba(255,255,255,0.3)",
     borderRadius: 2,
     overflow: "hidden",
   },
-  progress: { height: "100%", backgroundColor: "#ff6b6b" },
-  loadingOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: "rgba(0,0,0,0.8)",
-    justifyContent: "center",
-    alignItems: "center",
-  },
+  progressFill: { height: "100%", backgroundColor: "#ff6b6b" },
 });
