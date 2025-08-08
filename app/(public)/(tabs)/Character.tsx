@@ -1,6 +1,7 @@
-import CharacterViewProv from "@/components/characterViewProv";
+import CharacterViewProv from "@/components/character/characterViewProv";
+import { useAppSelector } from "@/redux/hooks";
 import AntDesign from "@expo/vector-icons/AntDesign";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import {
@@ -8,10 +9,9 @@ import {
   widthPercentageToDP,
 } from "react-native-responsive-screen";
 const Character = () => {
-  const { characterId } = useLocalSearchParams();
-
   const router = useRouter();
 
+  const characterId = useAppSelector((state) => state.video.selectedCharacter);
   if (characterId === undefined) {
     return (
       <View style={styles.container}>

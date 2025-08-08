@@ -1,0 +1,81 @@
+{
+  "characters": [
+    {
+      "id": "melina",
+      "name": "Melina",
+      "title": "The Kindling Maiden",
+      "description": "A mysterious maiden who guides the Tarnished on their journey to become Elden Lord.",
+      "type": "Guide"
+    },
+    {
+      "id": "margit",
+      "name": "Margit",
+      "title": "The Fell Omen",
+      "description": "A powerful Omen and the first major boss encounter in Stormveil Castle.",
+      "type": "Boss"
+    },
+    {
+      "id": "godrick",
+      "name": "Godrick",
+      "title": "The Grafted",
+      "description": "A demigod who grafts limbs and appendages onto his body to gain power.",
+      "type": "Demigod"
+    },
+    {
+      "id": "ranni",
+      "name": "Ranni",
+      "title": "The Witch",
+      "description": "A mysterious witch with her own agenda involving the Dark Moon and stars.",
+      "type": "Witch"
+    },
+    {
+      "id": "radahn",
+      "name": "Radahn",
+      "title": "The Starscourge",
+      "description": "A mighty demigod warrior who conquered the stars and rides his loyal horse Leonard.",
+      "type": "Demigod"
+    },
+    {
+      "id": "malenia",
+      "name": "Malenia",
+      "title": "Blade of Miquella",
+      "description": "The most feared warrior in the Lands Between, cursed with scarlet rot.",
+      "type": "Demigod"
+    },
+    {
+      "id": "godfrey",
+      "name": "Godfrey",
+      "title": "The First Elden Lord",
+      "description": "The first Tarnished and former Elden Lord who was banished from the Lands Between.",
+      "type": "Elden Lord"
+    },
+    {
+      "id": "marika",
+      "name": "Queen Marika",
+      "title": "The Eternal",
+      "description": "The current goddess and vessel of the Elden Ring, mother to the demigods.",
+      "type": "Goddess"
+    },
+    {
+      "id": "alexander",
+      "name": "Alexander",
+      "title": "Iron Fist",
+      "description": "A living jar warrior who seeks to become the greatest warrior through battle.",
+      "type": "Jar Warrior"
+    },
+    {
+      "id": "fia",
+      "name": "Fia",
+      "title": "Deathbed Companion",
+      "description": "A mysterious woman who offers comfort to champions and seeks to restore Those Who Live in Death.",
+      "type": "Companion"
+    },
+    {
+      "id": "midra",
+      "name": "Midra",
+      "title": "God of frenzied flame",
+      "description": "May The Chaos Take The World!",
+      "type": "Companion"
+    }
+  ]
+}

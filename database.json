@@ -1,0 +1,197 @@
+{
+  "characters": {
+    "alexander": {
+      "id": "alexander",
+      "name": "Alexander",
+      "title": "Iron Fist",
+      "type": "Great Jar Warrior",
+      "category": "warrior",
+      "isActive": true,
+      "image": "(https://static.wikia.nocookie.net/eldenring/images/4/43/ER_Godrick_the_Grafted.jpg/revision/latest/scale-to-width-down/1000?cb=20220417190541)",
+      "quote": "I want to be a great warrior. It's all I want.",
+      "description": "Iron Fist Alexander is a massive warrior jar who dreams of becoming the greatest warrior by absorbing the remains of powerful fighters. Unlike other Living Jars, Alexander possesses remarkable intelligence, courage, and an unquenchable thirst for battle. He travels the Lands Between seeking worthy opponents and great conflicts, believing that by consuming the essence of fallen warriors, he can incorporate their strength and skill into himself. His jovial personality and warrior's spirit make him one of the most beloved characters encountered during the journey, always ready for a challenge and eager to test his mettle.",
+      "stats": {
+        "type": "Living Jar",
+        "goal": "Greatest Warrior",
+        "method": "Absorbing Warriors",
+        "personality": "Jolly Warrior"
+      }
+    },
+    "fia": {
+      "id": "fia",
+      "name": "Fia",
+      "title": "Deathbed Companion",
+      "type": "Companion",
+      "category": "npc",
+      "isActive": true,
+      "image": "(https://static.wikia.nocookie.net/eldenring/images/4/43/ER_Godrick_the_Grafted.jpg/revision/latest/scale-to-width-down/1000?cb=20220417190541)",
+      "quote": "I wish to be held, but it must be by one who is champions strong. By a champion.",
+      "description": "Fia, the Deathbed Companion, offers solace to heroes and champions through her embrace, though this comfort comes at a hidden cost. She belongs to an ancient tradition of companions who provide emotional and spiritual support to warriors, but her true purpose is far more complex. Fia seeks to restore Those Who Live in Death to their rightful place in the world, viewing the Golden Order's persecution of the undead as a grave injustice. Her questline reveals her connection to Godwyn the Golden and her desire to birth a new age where death is not feared but embraced as part of the natural order.",
+      "stats": {
+        "tradition": "Deathbed Companion",
+        "goal": "Age of Duskborn",
+        "connection": "Godwyn the Golden",
+        "power": "Life-draining Embrace"
+      }
+    },
+    "godrick": {
+      "id": "godrick",
+      "name": "Godrick",
+      "title": "The Grafted",
+      "type": "Demigod",
+      "category": "demigod",
+      "isActive": true,
+      "image": "(https://static.wikia.nocookie.net/eldenring/images/4/43/ER_Godrick_the_Grafted.jpg/revision/latest/scale-to-width-down/1000?cb=20220417190541)",
+      "quote": "I am the lord of all that is golden!",
+      "description": "Godrick the Grafted is one of the demigods and a shardbearer who rules over Stormveil Castle. Driven by his insecurities and desire for power, Godrick has resorted to grafting the limbs and body parts of defeated warriors onto his own form. This grotesque practice has transformed him into a monstrous being with multiple arms and appendages. Despite being considered the weakest of Marika's offspring, his grafting has granted him considerable strength. He commands the forces of Stormveil and desperately clings to his Great Rune, fearing the return of more powerful relatives.",
+      "stats": {
+        "greatRune": "Godrick's Great Rune",
+        "domain": "Stormveil Castle",
+        "powerSource": "Grafting",
+        "lineage": "Golden Lineage"
+      }
+    },
+    "godfrey": {
+      "id": "godfrey",
+      "name": "Godfrey",
+      "title": "The First Elden Lord",
+      "type": "Elden Lord",
+      "category": "lord",
+      "isActive": true,
+      "image": "[https://static.wikia.nocookie.net/eldenring/images/.../Godfrey.jpg](https://static.wikia.nocookie.net/eldenring/images/.../Godfrey.jpg)",
+      "quote": "Brave Tarnished, thy strength befits a crown.",
+      "description": "Godfrey, also known as Hoarah Loux, was the first Elden Lord and husband to Queen Marika. A legendary warrior chieftain, he was chosen by Marika to be her consort and help establish the Golden Order. After conquering the Lands Between's enemies, Marika stripped him and his followers of grace, banishing them to become the first Tarnished. His lion companion, Serosh, helps contain his savage bloodlust in battle. When grace returns to guide the Tarnished back to the Lands Between, Godfrey returns as their greatest champion, destined to face them in the final battle for the throne.",
+      "stats": {
+        "formerTitle": "Elden Lord",
+        "trueName": "Hoarah Loux",
+        "companion": "Serosh",
+        "status": "First Tarnished"
+      }
+    },
+    "malenia": {
+      "id": "malenia",
+      "name": "Malenia",
+      "title": "Blade of Miquella",
+      "type": "Demigod",
+      "category": "demigod",
+      "isActive": true,
+      "image": "[https://static.wikia.nocookie.net/eldenring/images/.../Malenia.jpg](https://static.wikia.nocookie.net/eldenring/images/.../Malenia.jpg)",
+      "quote": "I am Malenia. Blade of Miquella. And I have never known defeat.",
+      "description": "Malenia, Blade of Miquella, is perhaps the most feared warrior in all the Lands Between...",
+      "stats": {
+        "curse": "Scarlet Rot",
+        "weapon": "Hand of Malenia",
+        "devotion": "Miquella",
+        "form": "Goddess of Rot"
+      }
+    },
+    "margit": {
+      "id": "margit",
+      "name": "Margit",
+      "title": "The Fell Omen",
+      "type": "Omen Boss",
+      "category": "boss",
+      "isActive": true,
+      "image": "[https://static.wikia.nocookie.net/eldenring/images/.../Margit.png](https://static.wikia.nocookie.net/eldenring/images/.../Margit.png)",
+      "quote": "Put these foolish ambitions to rest.",
+      "description": "Margit the Fell Omen stands as the first major obstacle in the Tarnished's path...",
+      "stats": {
+        "type": "Omen Boss",
+        "location": "Stormveil Castle",
+        "weapons": "Spectral Armaments",
+        "allegiance": "Golden Order"
+      }
+    },
+    "marika": {
+      "id": "marika",
+      "name": "Queen Marika",
+      "title": "The Eternal",
+      "type": "Goddess",
+      "category": "divine",
+      "isActive": true,
+      "image": "[https://static.wikia.nocookie.net/eldenring/images/.../Marika.jpg](https://static.wikia.nocookie.net/eldenring/images/.../Marika.jpg)",
+      "quote": "Hear me, Demigods...",
+      "description": "Queen Marika the Eternal is the reigning goddess of the Lands Between...",
+      "stats": {
+        "origin": "Numen",
+        "vessel": "Elden Ring",
+        "order": "Golden Order",
+        "otherHalf": "Radagon"
+      }
+    },
+    "melina": {
+      "id": "melina",
+      "name": "Melina",
+      "title": "The Kindling Maiden",
+      "type": "Guide",
+      "category": "guide",
+      "isActive": true,
+      "image": "(https://eldenring.wiki.fextralife.com/file/Elden-Ring/er_melina_intro_2.png)",
+      "quote": "I can play the role of maiden...",
+      "description": "Melina is an enigmatic figure who appears before the Tarnished...",
+      "stats": {
+        "role": "Maiden Guide",
+        "origin": "Unknown",
+        "abilities": "Rune Conversion",
+        "mountProvider": "Torrent"
+      }
+    },
+    "midra": {
+      "id": "midra",
+      "name": "Midra",
+      "title": "Lord of Frenzied Flame",
+      "type": "Tragic Boss",
+      "category": "boss",
+      "isActive": true,
+      "image": "(https://eldenring.wiki.fextralife.com/file/Elden-Ring/midra_image.jpg)",
+      "quote": "Enough... I have endured...",
+      "description": "Midra, once known as the Great Sage Midra...",
+      "stats": {
+        "formerTitle": "Great Sage",
+        "location": "Midra's Manse",
+        "beloved": "Nanaya",
+        "fate": "Eternal Torment"
+      }
+    },
+    "radahn": {
+      "id": "radahn",
+      "name": "Radahn",
+      "title": "The Starscourge",
+      "type": "Demigod",
+      "category": "demigod",
+      "isActive": true,
+      "image": "[https://static.wikia.nocookie.net/eldenring/images/.../Radahn.jpg](https://static.wikia.nocookie.net/eldenring/images/.../Radahn.jpg)",
+      "quote": "The stars once lived and died at his whim...",
+      "description": "General Radahn, known as the Starscourge...",
+      "stats": {
+        "greatRune": "Radahn's Great Rune",
+        "magicSchool": "Gravitational Magic",
+        "mount": "Leonard",
+        "domain": "Caelid"
+      }
+    },
+    "ranni": {
+      "id": "ranni",
+      "name": "Ranni",
+      "title": "The Witch",
+      "type": "Witch",
+      "category": "witch",
+      "isActive": true,
+      "image": "[https://static.wikia.nocookie.net/eldenring/images/.../Ranni.jpg](https://static.wikia.nocookie.net/eldenring/images/.../Ranni.jpg)",
+      "quote": "I shall not be controlled by that thing...",
+      "description": "Ranni the Witch is one of the most complex and influential characters...",
+      "stats": {
+        "formerStatus": "Empyrean",
+        "currentForm": "Spirit in Doll",
+        "goal": "Age of Stars",
+        "retainers": "Blaidd, Iji, Seluvis"
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-08-06",
+    "totalCharacters": 11,
+    "htmlVersion": "HTML5"
+  }
+}

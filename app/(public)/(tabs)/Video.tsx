@@ -1,4 +1,4 @@
-import VideoPlayerComp from "@/components/VideoPlayer";
+import VideoPlayerComp from "@/components/video/VideoPlayer";
 import React, { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
 import Orientation from "react-native-orientation-locker";

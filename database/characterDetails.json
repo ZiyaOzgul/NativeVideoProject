@@ -1,0 +1,169 @@
+{
+  "characters": {
+    "melina": {
+      "id": "melina",
+      "name": "Melina",
+      "title": "The Kindling Maiden",
+      "type": "Guide",
+      "image": "https://static1.thegamerimages.com/wordpress/wp-content/uploads/2023/03/collage-maker-16-mar-2023-09-39-am-6063.jpg",
+      "story": "Melina is a mysterious maiden who appears before the Tarnished at the Gatefront Ruins. She offers to act as their maiden, allowing them to level up and turn runes into strength. Born at the foot of the Erdtree, she was given a purpose by her mother inside the tree, though she has lost the memory of her words. She is corporeal but also seems to exist in a spiritual realm, able to appear and disappear at will. Her ultimate goal is to travel to the Erdtree and fulfill her purpose, even if it means sacrificing herself in the process.",
+      "quote": "The one who walks alongside flame, shall one day meet the road of Destined Death.",
+      "details": [
+        { "label": "Type", "value": "Maiden" },
+        { "label": "Purpose", "value": "Guide Tarnished" },
+        { "label": "Birthplace", "value": "Erdtree" },
+        { "label": "Fate", "value": "Kindling" }
+      ]
+    },
+    "margit": {
+      "id": "margit",
+      "name": "Margit",
+      "title": "The Fell Omen",
+      "type": "Boss",
+      "image": "https://www.dexerto.com/cdn-image/wp-content/uploads/2022/04/06/elden-ring-margit-the-fell-omen-4.jpg",
+      "story": "Margit the Fell Omen is a powerful Omen who serves as the guardian of Stormveil Castle. He is actually Morgott, the Omen King, using a different name and form. As an Omen, he was shunned and imprisoned beneath the capital, but his loyalty to the Golden Order and Queen Marika remained unwavering. He stands as the first major obstacle to any Tarnished seeking to claim the throne, wielding a massive club and hammer with deadly precision. Despite his cursed nature, he fights to preserve the current order of the world.",
+      "quote": "Foul tarnished, in search of the Elden Ring. Emboldened by the flame of ambition.",
+      "details": [
+        { "label": "True Identity", "value": "Morgott" },
+        { "label": "Race", "value": "Omen" },
+        { "label": "Role", "value": "Guardian" },
+        { "label": "Loyalty", "value": "Golden Order" }
+      ]
+    },
+    "godrick": {
+      "id": "godrick",
+      "name": "Godrick",
+      "title": "The Grafted",
+      "type": "Demigod",
+      "image": "https://static.wikia.nocookie.net/eldenring/images/4/43/ER_Godrick_the_Grafted.jpg/revision/latest?cb=20220417190541",
+      "story": "Godrick the Grafted is a demigod and Lord of Stormveil Castle, known for his obsession with grafting the limbs and organs of others onto his own body. Considered the weakest of the demigod children, he compensated for his perceived inadequacy by stealing the strength of others through grafting. During the Shattering, he fled from Leyndell when confronted by Malenia, hiding in Stormveil Castle. His cowardice and desperate pursuit of power through grafting has made him a grotesque figure, culminating in his grafting of a dragon's head onto his arm during his boss fight.",
+      "quote": "I am the lord of all that is golden!",
+      "details": [
+        { "label": "Method", "value": "Grafting" },
+        { "label": "Domain", "value": "Stormveil Castle" },
+        { "label": "Great Rune", "value": "Godrick's Great Rune" },
+        { "label": "Weakness", "value": "Cowardice" }
+      ]
+    },
+    "ranni": {
+      "id": "ranni",
+      "name": "Ranni",
+      "title": "The Witch",
+      "type": "Witch",
+      "image": "https://i.ytimg.com/vi/QUjrjJsgpa8/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLC02Sc9QTS6zl-Ftu2NGohntwKu7A",
+      "story": "Ranni the Witch is a demigod and one of the most important figures in Elden Ring's lore. Originally born as Lunar Princess Renna, she orchestrated the Night of Black Knives to free herself from the influence of the Greater Will and the Two Fingers. She discarded her physical body and now inhabits a four-armed doll body. Ranni seeks to usher in an Age of Stars, where she would take the Elden Ring far away into the cosmos, freeing the world from the influence of Outer Gods. She is served by loyal retainers including Blaidd, Iji, and Seluvis.",
+      "quote": "I stole Death, slaying mine own Empyrean flesh, casting it away.",
+      "details": [
+        { "label": "Original Name", "value": "Renna" },
+        { "label": "Current Form", "value": "Spirit in Doll" },
+        { "label": "Goal", "value": "Age of Stars" },
+        { "label": "Orchestrated", "value": "Night of Black Knives" }
+      ]
+    },
+    "radahn": {
+      "id": "radahn",
+      "name": "Radahn",
+      "title": "The Starscourge",
+      "type": "Demigod",
+      "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2022/04/elden-ring-radahn-fight-feature.jpg?q=70&fit=contain&w=1200&h=628&dpr=1",
+      "story": "General Radahn is a demigod and one of the most powerful warriors in the Lands Between. Known as the Starscourge for his conquest of the stars themselves, he learned gravity magic to continue riding his beloved steed Leonard despite his massive size. During the Shattering, he fought his half-sister Malenia to a standstill in Caelid, but was infected by her Scarlet Rot. The rot consumed his mind, leaving him as a mindless beast roaming the Caelid Wilds. Despite his condition, he still holds back the stars with his gravitational power, preventing fate itself from moving forward.",
+      "quote": "The stars bow to my will!",
+      "details": [
+        { "label": "Horse", "value": "Leonard" },
+        { "label": "Magic", "value": "Gravity Magic" },
+        { "label": "Affliction", "value": "Scarlet Rot" },
+        { "label": "Power", "value": "Holds Back Stars" }
+      ]
+    },
+    "malenia": {
+      "id": "malenia",
+      "name": "Malenia",
+      "title": "Blade of Miquella",
+      "type": "Demigod",
+      "image": "https://static1.thegamerimages.com/wordpress/wp-content/uploads/2022/04/Malenia.jpg",
+      "story": "Malenia, Blade of Miquella, is one of the most feared demigods in the Lands Between. Born cursed with Scarlet Rot, she lost her limbs to the disease and had prosthetics crafted for her. Despite this affliction, she became an undefeated swordswoman of legendary skill. She is utterly devoted to her twin brother Miquella and serves as his blade and protector. During her battle with Radahn in Caelid, she unleashed the Scarlet Rot in its most devastating form, creating the wasteland that Caelid has become. She now slumbers in the Haligtree, awaiting Miquella's return.",
+      "quote": "I have never known defeat.",
+      "details": [
+        { "label": "Curse", "value": "Scarlet Rot" },
+        { "label": "Devotion", "value": "Miquella" },
+        { "label": "Reputation", "value": "Undefeated" },
+        { "label": "Location", "value": "Haligtree" }
+      ]
+    },
+    "godfrey": {
+      "id": "godfrey",
+      "name": "Godfrey",
+      "title": "The First Elden Lord",
+      "type": "Elden Lord",
+      "image": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2022/07/elden-ring-godfrey-1.jpg",
+      "story": "Godfrey was the first Elden Lord and consort to Queen Marika the Eternal. Originally a fierce barbarian warrior known as Hoarah Loux, he was guided by the Beast Regent Serosh to suppress his bloodlust and become a worthy lord. He conquered the giants and other enemies of the Erdtree, establishing the Golden Order's dominance. When his wars were complete and grace left his eyes, Marika banished him and his warriors, making them the first Tarnished. He has now returned to the Lands Between as the grace guides him back, ready to reclaim his throne and face his queen one final time.",
+      "quote": "I've given thee courtesy enough. Now I fight as Hoarah Loux, warrior!",
+      "details": [
+        { "label": "Original Name", "value": "Hoarah Loux" },
+        { "label": "Regent", "value": "Serosh" },
+        { "label": "Status", "value": "First Tarnished" },
+        { "label": "Conquest", "value": "Fire Giants" }
+      ]
+    },
+    "marika": {
+      "id": "marika",
+      "name": "Queen Marika",
+      "title": "The Eternal",
+      "type": "Goddess",
+      "image": "https://eldenring.wiki.fextralife.com/file/Elden-Ring/queen_marika_the_eternal.jpg",
+      "story": "Queen Marika the Eternal is the current vessel of the Elden Ring and ruler of the Lands Between. She established the Golden Order and bore many demigod children with different consorts. Originally from a village of shamans that was destroyed, she ascended to godhood under the guidance of the Greater Will. However, she eventually came to despise the influence of the Outer Gods and shattered the Elden Ring with her hammer, triggering the Shattering. She is now imprisoned within the Erdtree as punishment, crucified and merged with Radagon, her other half.",
+      "quote": "The Golden Order is broken, beyond repair.",
+      "details": [
+        { "label": "Origin", "value": "Shaman Village" },
+        { "label": "Other Half", "value": "Radagon" },
+        { "label": "Action", "value": "Shattered Elden Ring" },
+        { "label": "Current State", "value": "Imprisoned" }
+      ]
+    },
+    "alexander": {
+      "id": "alexander",
+      "name": "Alexander",
+      "title": "Iron Fist",
+      "type": "Jar Warrior",
+      "image": "https://win.gg/wp-content/uploads/2022/03/Elden-Ring-features-a-living-pot-named-Alexander.webp",
+      "story": "Iron Fist Alexander is a massive warrior jar who dreams of becoming the greatest warrior by absorbing the remains of powerful fighters. Unlike other Living Jars, Alexander possesses remarkable intelligence, courage, and an unquenchable thirst for battle. He travels the Lands Between seeking worthy opponents and great conflicts, believing that by consuming the essence of fallen warriors, he can incorporate their strength and skill into himself. His jovial personality and warrior's spirit make him one of the most beloved characters encountered during the journey, always ready for a challenge and eager to test his mettle.",
+      "quote": "I want to be a great warrior. It's all I want.",
+      "details": [
+        { "label": "Type", "value": "Living Jar" },
+        { "label": "Goal", "value": "Greatest Warrior" },
+        { "label": "Method", "value": "Absorbing Warriors" },
+        { "label": "Personality", "value": "Jolly Warrior" }
+      ]
+    },
+    "fia": {
+      "id": "fia",
+      "name": "Fia",
+      "title": "Deathbed Companion",
+      "type": "Companion",
+      "image": "https://cdn.mos.cms.futurecdn.net/5eTjuqjE4mvuDwQG6wcUGF-1200-80.jpg",
+      "story": "Fia is a Deathbed Companion who offers comfort to champions and heroes through her embraces. She believes that Those Who Live in Death deserve compassion and acceptance rather than persecution. Born into a role where she was expected to lay with champions who were close to death, she developed a deep empathy for the undead. She seeks to birth a new god that would protect Those Who Live in Death, challenging the Golden Order's persecution of the undead. Her quest leads her to the Deeproot Depths where she attempts to restore Godwyn the Golden to full undeath.",
+      "quote": "I wished to be held, but was instead held by you. So warm...",
+      "details": [
+        { "label": "Role", "value": "Deathbed Companion" },
+        { "label": "Mission", "value": "Protect the Undead" },
+        { "label": "Method", "value": "Birth New God" },
+        { "label": "Target", "value": "Godwyn" }
+      ]
+    },
+    "midra": {
+      "id": "midra",
+      "name": "Midra",
+      "title": "Lord of Frenzied Flame",
+      "type": "Lord",
+      "image": "https://static.wikia.nocookie.net/eldenring/images/9/9c/Shadow_of_the_Erdtree_promotional_screenshot_11.jpg/revision/latest?cb=20240221190128",
+      "story": "Midra is a tragic figure who became the Lord of Frenzied Flame through immense suffering and despair. Originally a scholar or noble who lived peacefully, he was subjected to horrific tortures and interrogations by inquisitors seeking to root out heresy. The pain and despair eventually broke his mind, allowing the Three Fingers' influence to consume him completely. He embodies the chaotic destructive force of the Frenzied Flame, seeking to burn away all distinctions and reduce the world to primordial chaos. His transformation represents the ultimate corruption of sanity by overwhelming suffering.",
+      "quote": "May Chaos Take The World!",
+      "details": [
+        { "label": "Original State", "value": "Scholar/Noble" },
+        { "label": "Transformation", "value": "Torture & Despair" },
+        { "label": "Influence", "value": "Three Fingers" },
+        { "label": "Goal", "value": "World's End" }
+      ]
+    }
+  }
+}
